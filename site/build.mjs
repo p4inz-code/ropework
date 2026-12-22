@@ -542,6 +542,8 @@ writeFileSync(join(dist, "site.css"), readFileSync(join(dist, "site.css"), "utf8
 cpSync(join(root, "src", "fonts"), join(dist, "fonts"), { recursive: true });
 cpSync(join(root, "src", "brand"), join(dist, "brand"), { recursive: true });
 cpSync(join(root, "src", "screens"), join(dist, "screens"), { recursive: true });
+// the signed update description the app's "Check for updates" reads (present only after a signed release)
+if (existsSync(join(root, "src", "update"))) cpSync(join(root, "src", "update"), join(dist, "update"), { recursive: true });
 const ORIGIN = "https://p4inz-code.github.io/ropework";
 const indexed = pages.filter((p) => !p.path.endsWith(".html"));
 writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
