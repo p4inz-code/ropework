@@ -28,7 +28,17 @@
     {
       "text": "The installers are not code-signed, so Windows asks you to confirm.",
       "status": "Open",
-      "planned": "Before the first public release"
+      "planned": "Not planned for the beta"
+    },
+    {
+      "text": "When one file is open in another program, Get latest can wait about two minutes for it and then shows an error, although the other files arrived.",
+      "status": "Open",
+      "planned": "Fixed in the next release"
+    },
+    {
+      "text": "Servers in Unicode mode are not supported, and names with accented letters can show wrongly.",
+      "status": "Open",
+      "planned": "Fixed in the next release"
     }
   ]
 }

@@ -131,7 +131,7 @@
       "icon": "Server",
       "name": "Ropework's own Perforce client",
       "state": "planned",
-      "summary": "Today Ropework runs the free p4 command-line client. The plan is to replace it with a client of our own. The direction is decided; research, a legal read and a schedule are not done, and no code has been written for it yet.",
+      "summary": "Today Ropework runs the free p4 command-line client. We have written a client of our own and are testing it side by side with p4 on our own test servers. It is not in any release, and it will not be until those tests and a legal review are done.",
       "when": "Not scheduled"
     },
     {
