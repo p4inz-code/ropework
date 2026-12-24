@@ -134,3 +134,16 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
     process.exit(1);
   }
 }
+
+// Two mistakes that reached the live site in December 2026: both logos showed in the light theme, because `.brand img` set `display`
+// and won over `.logo-dark`; and the known issues said "not built yet" about things that are built and still being tested.
+{
+  const here = dirname(fileURLToPath(import.meta.url));
+  const wrong = [];
+  if (/\.brand img\s*\{[^}]*\bdisplay\s*:/.test(readFileSync(join(here, "src", "site.css"), "utf8"))) wrong.push("src/site.css: `.brand img` sets display, which shows both logos at once");
+  if (/not built yet/i.test(readFileSync(join(here, "dist", "known-issues", "index.html"), "utf8"))) wrong.push("known-issues: says \"not built yet\"; say \"not in the beta yet\"");
+  if (wrong.length) {
+    console.log(wrong.join("\n"));
+    process.exit(1);
+  }
+}

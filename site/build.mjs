@@ -415,7 +415,7 @@ page("/releases/", {
 page("/known-issues/", {
   title: "Known issues",
   description: `What does not work yet, and what is planned. Current to version ${status.asOf}.`,
-  body: `<section class="band"><div class="wrap"><table class="table"><thead><tr><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Planned</th></tr></thead><tbody>${[...known.issues, ...status.features.filter((f) => f.state === "planned").map((f) => ({ text: `${f.name}: not built yet. ${f.summary}`, status: "Planned", planned: f.when ?? "Not scheduled" })), ...status.features.filter((f) => f.state === "partial").map((f) => ({ text: `${f.name}: partly built. Still to come: ${f.left}`, status: "Partial", planned: "A later release" }))]
+  body: `<section class="band"><div class="wrap"><table class="table"><thead><tr><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Planned</th></tr></thead><tbody>${[...known.issues, ...status.features.filter((f) => f.state === "planned").map((f) => ({ text: `${f.name}: not in the beta yet. ${f.summary}`, status: "Planned", planned: f.when ?? "Not scheduled" })), ...status.features.filter((f) => f.state === "partial").map((f) => ({ text: `${f.name}: partly built. Still to come: ${f.left}`, status: "Partial", planned: "A later release" }))]
     .map((i) => `<tr><td>${esc(i.text)}</td><td><span class="status-pill">${esc(i.status)}</span></td><td>${esc(i.planned)}</td></tr>`)
     .join("")}</tbody></table></div></section>`,
 });
