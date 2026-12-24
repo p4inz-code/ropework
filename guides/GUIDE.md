@@ -232,7 +232,7 @@ A band says so. You can read the folders you opened before, from the saved copy,
 
 ### Will Ropework have its own Perforce client?
 
-That is the plan. Today Ropework runs the free `p4` command-line client for every server command. We are working on a client of our own. It is not part of any public release, and it will not be before a legal review is done. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
+That is the plan. Today Ropework runs the free `p4` command-line client for every server command. Beta 1.0.0, which is being tested now, also has a client of our own. It is switched off until you choose it in Settings, and some commands still need `p4`. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
 
 ### Does it work on Linux or Mac?
 

@@ -133,8 +133,8 @@
       "icon": "Server",
       "name": "Ropework's own Perforce client",
       "state": "planned",
-      "summary": "Ropework runs the free p4 command-line client. We are also working on a client of our own. It is not part of any public release, and it will not be before a legal review is done.",
-      "when": "Not scheduled"
+      "summary": "Ropework runs the free p4 command-line client. Beta 1.0.0 also has a client of our own, switched off until you choose it in Settings. Some commands still need p4.",
+      "when": "Beta 1.0.0, off by default"
     },
     {
       "id": "ubuntu",
@@ -169,6 +169,12 @@
         "icon": "FileText",
         "name": "Command log",
         "summary": "Every command sent to the server, how it ended and how long it took. Filter it, copy it or save it. Passwords and tickets are never written to it."
+      },
+      {
+        "id": "own-client",
+        "icon": "Server",
+        "name": "A connection without p4",
+        "summary": "For a computer without the p4 command-line client. It is off until you choose it in Settings, under Connection. Studio sign-in pages and some commands still need p4."
       },
       {
         "icon": "Building2",
