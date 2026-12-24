@@ -16,6 +16,21 @@
       "planned": "Fixed in beta 1.0.0"
     },
     {
+      "text": "In version 0.27.0, reverting several files at once shows an error when one of them is not checked out, although the others were reverted. Undo is not offered then. Your edits are in Safety copies in the File menu.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
+      "text": "In version 0.27.0, a submit that lost its connection says it did not go through, although the server may have it. Look in History before you submit again.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
+      "text": "In version 0.27.0, a studio profile that is damaged is left out without a message, so the rules in it do not apply. Open the studio profile once after you change it, to see that it is in use.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
       "text": "USD models are shown but their animation is not played.",
       "status": "Open",
       "planned": "A later release"
