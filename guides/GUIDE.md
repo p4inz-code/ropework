@@ -2,6 +2,8 @@
 
 This guide is for people who have never opened Ropework, for artists who have never used Perforce, and for testers who want to know what to try. Read it top to bottom once, or jump to the part you need. The questions people ask most are near the end.
 
+It covers version 0.27.0, which you can download, and beta 1.0.0, which is being tested now. What only 1.0.0 has is marked "new in beta 1.0.0".
+
 ## What Ropework is
 
 Ropework is a desktop app for working with a Perforce Helix Core server, the kind many game and VFX studios keep their files on. It does the things P4V does: get the newest files, check files out, submit your work, look at history, resolve clashes. It tries to do them in plain words, and to tell you why something is blocked instead of just greying it out.
@@ -15,7 +17,7 @@ Ropework does not replace your server. It talks to the same server and the same 
 You need three things.
 
 - Windows 11, 64-bit. A Linux build is planned but is not part of the beta.
-- The free Perforce command-line client, `p4`. Ropework does not ship it. If it is missing, the first screen says where to get it.
+- The free Perforce command-line client, `p4`. Ropework does not ship it. If it is missing, the first screen says where to get it. New in beta 1.0.0: you can also choose Ropework's own connection there and start without `p4`.
 - A Perforce server you are allowed to use, either your studio's or a test one.
 
 If you only want to look around, ask your studio admin for a test server, or set up a small local one. Please do not point a beta at a server you cannot afford to be careful on.
@@ -24,13 +26,13 @@ If you only want to look around, ask your studio admin for a test server, or set
 
 There are two downloads on the [releases page](https://github.com/p4inz-code/ropework/releases).
 
-The installer, `Ropework-Setup-<version>.exe`, installs for your user only and needs no administrator rights. Remove it later from Windows, Installed apps.
+The installer, `Ropework-Setup-<version>.exe`, installs for your user only and needs no administrator rights. Remove it later from Windows, Installed apps. New in beta 1.0.0: running a newer installer updates Ropework in place and keeps your settings and safety copies, and running the same one again can repair it.
 
 The portable zip, `ropework-<version>-win-x64-portable.zip`, can be unzipped anywhere. Run `Ropework.exe`. To remove it, delete the folder.
 
 The files are not code-signed yet, so Windows may say it protected your PC. Choose More info, then Run anyway. If you want to be sure the file is the one we published, compare its checksum with the `SHA256SUMS.txt` on the same release. In PowerShell:
 
-```bash
+```powershell
 Get-FileHash .\Ropework-Setup-0.27.0.exe -Algorithm SHA256
 ```
 
@@ -38,9 +40,9 @@ The two values should match exactly.
 
 ## First start
 
-The welcome screens do three things. They look for `p4` and tell you where they looked. They ask for your server and your user name, and sign you in. Then they list your workspaces and ask which one to open and whether you want the Artist or the Full layout.
+The welcome screens do three things. They look for `p4` and tell you where they looked. They ask for your server and your user name, and connect you. Then you pick how it should look: light, dark or like Windows, and how large the rows are. Your workspaces are under Spaces, and the Layout control switches between Artist and Full.
 
-You will not be asked to type a password into Ropework's own files. The p4 client keeps its ticket, and anything else that has to be remembered goes into the Windows key store.
+Ropework never stores your password. The server gives a login ticket, which is kept in the ticket file `p4` uses. New in beta 1.0.0: you can change server, sign in and sign out inside the app, by choosing the server name at the top left.
 
 After that you land in the main window. If you get lost, Help, Take the 5-minute tour walks through the screen with short notes.
 
@@ -50,7 +52,7 @@ The narrow bar on the left is the rail. It has Depot, Pending, History, Streams 
 
 At the top, the Find box looks for a file, a change or a command. Press Ctrl+Shift+P to open it from anywhere. Every action in Ropework is in that list, so if you cannot find a button, type its name.
 
-The menus are File, Edit, Files, Workspace, Tools and Help. Tools holds "Files changed outside the app" and "Compare folders". Help holds the tour, What's new, the doctor and Send feedback.
+The menus are File, Edit, View, Files, Workspace, Tools and Help. Until you are connected there are only File and Help. Workspace holds "Files changed outside the app" and Tools holds "Compare folders"; both need a folder to be chosen first. Help holds the tour, What's new, the doctor and Send feedback.
 
 The status bar at the bottom says which server you are on and whether it is reachable.
 
@@ -113,7 +115,7 @@ A checkpoint saves your open work to the server without submitting it. Use it be
 
 ### Changes made outside Ropework
 
-If you edited files in another program without checking them out, Tools, Files changed outside the app finds them and offers to check them out or to put them back.
+If you edited files in another program without checking them out, choose the folder, then Workspace, Files changed outside the app. It finds them and offers to check them out or to put them back.
 
 ## Looking at history
 
@@ -125,6 +127,16 @@ The revision graph draws branches and merges as a graph, with a list view and a 
 
 Compare folders, under Tools, shows which files differ between two changes of a folder.
 
+The command log, a tab beside Files in the Full layout, lists the commands Ropework ran on your server. New in beta 1.0.0: you can filter it, copy a command and save the log as a file. Passwords and tickets are never in it.
+
+## Labels and jobs
+
+New in beta 1.0.0. Both are tabs in History.
+
+A label marks a set of files at exact versions, for example the ones that went into a build. Find one, look at its files, and choose Get this label to bring exactly those versions to your computer, after a preview. You can make a label, put it on files, compare two labels, and put one away and bring it back. A label that belongs to somebody else says so.
+
+A job is a bug or a task kept on the server, with the fields your studio chose. Find jobs by words or by building a search, and save a search you use often. Link a job to a changelist and the server closes it when you submit. If somebody else changed a job while you were editing it, you see that before anything is saved.
+
 ## Streams
 
 If your project uses streams, open Streams in the rail. Each stream type is explained in one line. Double-click a stream, or choose Switch on its row, to move your workspace to it. Files you have open are parked first, and the preview says so.
@@ -133,13 +145,15 @@ To bring work from a parent stream into yours, or the other way, Ropework shows 
 
 ## Previews and 3D models
 
-Select a picture, a text file, an audio file or a video and it previews on the right. The preview is read-only. It cannot change your file.
+Select a picture, a text file, an audio file or a video and it previews on the right. The preview is read-only. It cannot change your file. PDF, Word, Excel and PowerPoint files open with View document; Office files show an approximate view.
 
-For a 3D model, choose Open 3D view. It opens a full-window workspace that reads glTF, FBX, OBJ, STL, PLY and USD, and Blender and Maya files too if those programs are installed. It moves like Maya: left drag turns, middle drag pans, right drag or the wheel zooms, and F frames the model. You can compare two versions, measure and save a picture. Statistics are on the right.
+For a 3D model, choose Open 3D view. It opens a full-window workspace that reads glTF, FBX, OBJ, STL, PLY and USD, and Blender and Maya files too if those programs are installed. It moves like Maya: left drag turns, middle drag pans, right drag or the wheel zooms, and F frames the model. You can compare two versions, measure and save a picture. Statistics are on the right. New in beta 1.0.0: a tool bar and tool rail with words, a timeline for animation, and up to nine saved views.
+
+Blender and Maya files are converted by those programs on your computer. In version 0.27.0 a Maya file can run scripts saved inside it while that happens, so open only Maya files you trust. Beta 1.0.0 converts them without running their scripts.
 
 An Unreal asset shows a plain icon for now, not its thumbnail. Open in starts your editor with a read-only copy.
 
-Files that other people made open in a sandbox with no network and no storage, so a bad file cannot reach out of it.
+Models and documents are shown in a sandbox with no network and no storage, so a bad file cannot reach out of it.
 
 ## When something goes wrong
 
@@ -147,9 +161,11 @@ Files that other people made open in a sandbox with no network and no storage, s
 
 A calm band at the top says so, says what is saved and when Ropework will try again. You can still read folders you opened before, from the saved copy. Choose Try now to retry at once. The saved copy is only as fresh as the last time you were connected.
 
+New in beta 1.0.0: right-click a file and choose Edit without the server to start on it anyway. When the server is back, one list shows how each of those files stands and checks out the ones you confirm. If the server is away when you start Ropework, choose Open the saved copy.
+
 ### Something looks broken
 
-Help, Run the doctor. It has three parts. Checks tells you whether everything the app needs is in place. Caches shows how much saved data there is and lets you clear it. Support bundle builds a short text you can copy.
+Help, Run the doctor. Checks tells you whether everything the app needs is in place. Caches shows how much saved data there is and lets you clear it. Support bundle builds a short text you can copy. New in beta 1.0.0: Repair rebuilds the saved folder lists and checks the app's own files, and Connection says what talks to your server.
 
 ### Tell us
 
@@ -157,7 +173,7 @@ Help, Send feedback builds a short text with the version and the names of the co
 
 ## For studio admins
 
-A studio profile is a small file that shares settings with everyone: which layout people get, rules for descriptions, and similar. The [studio profile guide](studio-profile.md) describes the format. If your studio fixes the layout, the switch says so.
+A studio profile is a small file that shares settings with everyone: which layout people get, rules for descriptions, and similar. The [studio profile guide](studio-profile.md) describes the format. New in beta 1.0.0: you can make a profile in the app, with Make a studio profile in the command list. If your studio fixes the layout, the switch says so.
 
 ## For testers
 
@@ -172,6 +188,7 @@ Thank you for helping. The beta is free and needs no key.
 - Look at a file's history and its time-lapse.
 - Open a 3D model.
 - Unplug the network and see how Ropework behaves.
+- In beta 1.0.0: get a label, link a job, and edit a file without the server.
 - Run the doctor.
 
 The [usability walk](usability-walk.md) turns this into twelve timed tasks. The [test checklist](test-checklist.md) is a longer list.
@@ -200,7 +217,7 @@ The beta is free and needs no key. Prices for after the beta are on the [pricing
 
 ### Is my data safe?
 
-Your files and server details stay on your network. Ropework sends no telemetry and has no analytics. It never stores a password. It saves a copy before anything destructive. The [privacy page](https://p4inz-code.github.io/ropework/privacy/) has the details.
+Your files and server details go only to the Perforce server you choose. Ropework sends no telemetry and has no analytics. It never stores a password. It saves a copy before anything destructive. The [privacy page](https://p4inz-code.github.io/ropework/privacy/) has the details.
 
 ### Windows says it protected my PC. Is the file safe?
 
@@ -208,7 +225,7 @@ The installers are not code-signed yet, which is what triggers the warning. Comp
 
 ### Ropework cannot find p4.
 
-Install the free command-line client from Perforce, then restart Ropework. The first screen shows where it looked, and lets you type the full path to `p4.exe` if it lives somewhere unusual.
+Install the free command-line client from Perforce, then choose Check again. The first screen shows where it looked, and lets you type the full path to `p4.exe` if it lives somewhere unusual.
 
 ### Why is a button blocked?
 
@@ -230,9 +247,9 @@ Ropework works with any files on a Perforce server. It previews many formats, an
 
 A band says so. You can read the folders you opened before, from the saved copy, and Ropework retries on its own. Anything that needs the server waits until it is back.
 
-### Will Ropework have its own Perforce client?
+### Can Ropework work without p4?
 
-That is the plan. Today Ropework runs the free `p4` command-line client for every server command. Beta 1.0.0, which is being tested now, also has a client of our own. It is switched off until you choose it in Settings, and some commands still need `p4`. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
+Version 0.27.0 cannot. It runs the free `p4` command-line client for every server command. Beta 1.0.0 also has a connection of its own. It is off until you choose it in Settings, under Connection, or on the first screen when `p4` is missing. Studio sign-in pages and some commands still need `p4`. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
 
 ### Does it work on Linux or Mac?
 
@@ -249,6 +266,10 @@ In your user settings folder on your computer. The doctor shows how large the sa
 ### How do I send feedback without leaking anything?
 
 Help, Send feedback builds a text with the app version and recent command names. It has no file names, server addresses or passwords. You read it, and you decide whether to paste it into an issue.
+
+### How do I get a new version?
+
+Download it from the [download page](https://p4inz-code.github.io/ropework/download/) and run the installer. New in beta 1.0.0: Help, About has a Check for updates button. Ropework never checks by itself.
 
 ### How do I report a security problem?
 

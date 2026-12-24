@@ -19,7 +19,7 @@
 ## What changed
 - [Releases](https://p4inz-code.github.io/ropework/releases/)
 - [Changelog on GitHub](https://github.com/p4inz-code/ropework/blob/main/CHANGELOG.md)
-- [Roadmap](https://p4inz-code.github.io/ropework/roadmap.html)
+- [Roadmap](https://p4inz-code.github.io/ropework/roadmap.html): what is out, what is being tested, what comes later
 
 ## Source of truth
 - [Repository with releases, guides and issues](https://github.com/p4inz-code/ropework)

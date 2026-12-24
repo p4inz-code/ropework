@@ -1,4 +1,4 @@
-// Small behaviours: the theme choice, copy buttons, the download tabs and the two forms. Nothing here talks to any address except the form endpoint.
+// Small behaviours: the theme choice, copy buttons, tabs, the guide search. Nothing here talks to any address.
 (function () {
   var root = document.documentElement;
 
@@ -70,102 +70,6 @@
     });
   });
 
-  // ---- forms
-  var endpoint = (document.querySelector('meta[name="form-endpoint"]') || {}).content || "";
-  var params = new URLSearchParams(location.search);
-  var started = Date.now();
-  document.querySelectorAll("form[data-kind]").forEach(function (form) {
-    var status = form.querySelector(".status");
-    var kind = form.getAttribute("data-kind");
-    if (kind === "request" && params.get("plan")) {
-      var ta = form.querySelector("textarea");
-      if (ta && !ta.value) ta.value = "Asking about: " + params.get("plan").slice(0, 40) + ". ";
-    }
-    function show(tone, text) {
-      status.hidden = false;
-      status.className = "status notice " + (tone === "good" ? "good" : tone === "bad" ? "warn" : "info");
-      status.textContent = text;
-    }
-    function clearErrors() {
-      form.querySelectorAll(".err").forEach(function (e) {
-        e.remove();
-      });
-      form.querySelectorAll("[aria-invalid]").forEach(function (e) {
-        e.removeAttribute("aria-invalid");
-        e.removeAttribute("aria-describedby");
-      });
-    }
-    function fail(el, message) {
-      el.setAttribute("aria-invalid", "true");
-      var err = document.createElement("div");
-      err.className = "err";
-      err.id = (el.id || el.name) + "-err";
-      err.textContent = message;
-      el.setAttribute("aria-describedby", err.id);
-      (el.closest(".field") || el.parentNode).appendChild(err);
-    }
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      clearErrors();
-      var data = Object.fromEntries(new FormData(form).entries());
-      var bad = [];
-      var need = function (name, message) {
-        var el = form.elements[name];
-        if (el && !String(data[name] || "").trim()) {
-          fail(el.length ? el[0] : el, message);
-          bad.push(el);
-        }
-      };
-      if (kind === "request") {
-        need("name", "Please tell us your name.");
-        need("email", "Please give a work email so we can reply.");
-        need("studio", "Please tell us your studio.");
-        need("people", "Please choose how many people would use it.");
-        if (!data.terms) {
-          fail(form.elements.terms, "Please tick to confirm you have read the beta terms and the privacy notice.");
-          bad.push(1);
-        }
-      } else {
-        need("email", "Please give an email so we can reply.");
-        need("message", "Please write a message.");
-      }
-      if (data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
-        fail(form.elements.email, "That does not look like an email address.");
-        bad.push(1);
-      }
-      if (bad.length) {
-        var first = form.querySelector("[aria-invalid]");
-        if (first) first.focus();
-        show("bad", "Some answers need a look. They are marked above.");
-        return;
-      }
-      if (!endpoint) {
-        show("bad", "The form is not connected yet, so nothing was sent. Please try again later.");
-        return;
-      }
-      var button = form.querySelector('button[type="submit"]');
-      button.disabled = true;
-      show("info", "Sending...");
-      var body = JSON.stringify({ kind: kind, fields: data, took: Date.now() - started });
-      fetch(endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: body })
-        .then(function (r) {
-          return r.json().catch(function () {
-            return {};
-          }).then(function (j) {
-            if (r.ok && j.ok) {
-              form.reset();
-              show("good", "We got it. You will hear from us within two working days.");
-            } else show("bad", j.message || "It did not go through. Please try again in a moment.");
-          });
-        })
-        .catch(function () {
-          show("bad", "It did not go through. Please check your connection and try again.");
-        })
-        .then(function () {
-          button.disabled = false;
-        });
-    });
-  });
   // sections that open and close (the mobile menu, older releases): a button with aria-expanded and the panel it controls
   document.querySelectorAll("[data-toggle]").forEach(function (b) {
     var panel = document.getElementById(b.getAttribute("data-toggle"));

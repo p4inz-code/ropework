@@ -1,8 +1,8 @@
-# Test checklist
+# Test checklist (beta 1.0.0)
 
-For anyone testing Ropework by hand. These are the things only a person can judge; every other check is automated.
+For anyone testing Ropework by hand. This list is what a person has to judge: whether it is obvious, calm and correct to use. Sections 5b and 5c are about beta 1.0.0, which is being tested now; the rest also fits version 0.27.0.
 
-**The bar:** an expert understands Ropework after a 5-minute tour. Apple and Notion level of care. If you hesitate for more than three seconds anywhere, write down where.
+**The bar:** an expert understands Ropework after a 5-minute tour. If you hesitate for more than three seconds anywhere, write down where.
 
 ## 0. Setup
 - [ ] Install from `Ropework-Setup-<version>.exe` on a clean Windows 11 account; then try the portable zip on another folder.
@@ -21,7 +21,7 @@ For anyone testing Ropework by hand. These are the things only a person can judg
 - [ ] Get latest: the preview lists what will change; the numbers match the server; cancel works; you can keep working while it runs.
 - [ ] Check out, lock, unlock, delete, move, revert (with the Undo in the notification).
 - [ ] Submit: the description, the blockers, a blocked button says why; shelve, unshelve, checkpoint.
-- [ ] Outside edits (Full layout): edit a file in another program; Find outside edits sees it and opens it for the server.
+- [ ] Outside edits: edit a file in another program; Workspace, Files changed outside the app sees it and opens it for the server.
 - [ ] Resolve a conflict three ways (auto, keep mine, take theirs) and by hand in the merge screen.
 
 ## 3. Looking at things
@@ -37,10 +37,31 @@ For anyone testing Ropework by hand. These are the things only a person can judg
 - [ ] Edit a stream; make a new task or development stream.
 
 ## 5. Studio and safety
-- [ ] Studio profile (palette, Studio profile): load the sample from `guides/studio-profile.md`; locks show their reason in Preferences; the layout is fixed; the submit window starts from the template and blocks a description that breaks a rule.
+- [ ] Studio profile (palette, Studio profile): load the sample from `guides/studio-profile.md`; locks show their reason in Settings; the layout is fixed; the submit window starts from the template and blocks a description that breaks a rule.
 - [ ] Offline: stop the server (or pull the network). The band says so; a folder you looked at shows its saved copy with a note; start the server; it recovers without a restart.
 - [ ] Safety copies: after a revert or a forced get latest, restore from the safety dialog.
-- [ ] Licence: register with a beta key; feedback bundle; Help, Health (doctor).
+- [ ] Licence: the beta works without a key; look through the text Send feedback makes; Help, Run the doctor.
+
+## 5b. New in beta 1.0.0, part one
+- [ ] Labels (History, Labels): find one, read its files, Get this label (the preview matches what then happens), make a new one, put it on files, take it off. A label of somebody else says who owns it.
+- [ ] Jobs (History, Jobs): find by words and by status, link one to a changelist, submit it, see the job close.
+- [ ] Without the server: pull the network, right-click a file, Edit without the server, change it, close Ropework, open it (Open the saved copy), bring the network back. Does the list say the right thing for each file? Check out, then submit.
+- [ ] Change server; a secure server (ssl:) shows its key once; sign out, sign in with the password. If your studio has single sign-on: the copied command, then Check again.
+- [ ] 3D view: the rail on the left, the timeline on an animated FBX, save two views and go back to them, the Keys list.
+- [ ] Installer: install, start, Repair, uninstall. Your files, settings and safety copies stay unless you say otherwise.
+- [ ] Ubuntu: make a safety copy (revert a changed file), restart the computer, restore the copy.
+
+## 5c. New in beta 1.0.0, part two (start here if you have little time)
+- [ ] **Update in place:** with 0.27.0 installed, run `Ropework-Setup-1.0.0.exe`. Your server, settings and safety copies are still there; there is one Ropework in Windows' list of apps, not two.
+- [ ] Look: new fonts, squared corners on chips and filters. Read a long file list for a minute. Is the small text easy on the eye?
+- [ ] Labels: compare two labels; put one away, find it again under Put away, bring it back.
+- [ ] Jobs: build a search with the fields, save it, close the app, use it again. Edit a job while a second person changes the same job: you see the change before anything is saved.
+- [ ] Command log (the tab beside Files): filter Failed, copy a command and run it in a terminal, save the log. There is no password in it.
+- [ ] From the command log, press each place on the left rail: it always shows that place.
+- [ ] Studio profile editor (palette, Make a studio profile): lock a setting with a reason, add a description rule, use it on this computer, see the lock and the rule work, remove it.
+- [ ] Settings, Connection: the choice for our own connection is there and is **off**. Try it only on a test server.
+- [ ] About, open-source licences: the list opens and a text can be read.
+- [ ] About, Check for updates: it says there is no newer version, or that it could not reach the page. Nothing happens by itself.
 
 ## 6. Quality of feel
 - [ ] Keyboard only: tab through the main screen, open the palette (Ctrl+Shift+P), run commands, close dialogs with Escape.

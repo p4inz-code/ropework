@@ -1,6 +1,10 @@
 # Studio profile (format v1)
 
-A studio profile is one JSON file you give your people. Load it from **Studio profile** in the command palette (a file path, or paste the text). It is read whole or refused whole.
+You do not have to write this file by hand: **Make a studio profile** in the command palette has a form for all of it, tells you what is still missing, lets you try a description against your rules, and saves the file. This page describes the file itself (written for version 1.0.0 beta).
+
+A studio profile is one JSON file you give your people. Load it with **Studio profile** in the command list, Ctrl+Shift+P (a file path, or paste the text). It is read whole or refused whole.
+
+The studio in this example is made up.
 
 ```json
 {
@@ -25,7 +29,7 @@ A studio profile is one JSON file you give your people. Load it from **Studio pr
 }
 ```
 
-- **locks:** setting id (see Preferences) to a value (text, number or yes/no) and a reason people can read. Locked settings cannot be changed by the person.
+- **locks:** setting id (from beta 1.0.0 the profile editor lists them) to a value (text, number or yes/no) and a reason people can read. Locked settings cannot be changed by the person.
 - **role:** the starting layout, `artist` or `full`; `locked` fixes it.
 - **submit.template:** what an empty description starts with.
 - **submit.rules:** `starts_with_shape` (`A` = a letter, `9` = a digit, anything else must match itself; a backslash makes the next character literal, so `\\A9-` means a capital A, a 9 and a dash), `contains`, `min_length`, `first_line_max`. No patterns: the checks are always fast.

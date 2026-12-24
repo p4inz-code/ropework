@@ -7,7 +7,6 @@ import { fileURLToPath } from "node:url";
 const BASE = (process.env.SITE_BASE || "").replace(/\/$/, ""); // the project path the site is built for, if any
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), "dist");
-const site = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), "site.json"), "utf8"));
 const problems = [];
 const pages = [];
 (function walk(d) {
@@ -68,7 +67,6 @@ for (const file of pages) {
 }
 const csp = readFileSync(join(dist, "index.html"), "utf8").match(/Content-Security-Policy" content="([^"]+)"/)?.[1] ?? "";
 for (const bad of ["unsafe-eval", "unsafe-inline", " http:", " https:", "*"]) if (new RegExp(`(?:script|style|default)-src[^;]*${bad.replace("*", "\\*")}`).test(csp)) problems.push(`content policy contains ${bad.trim()}`);
-if (site.formEndpoint && !csp.includes(new URL(site.formEndpoint).origin)) problems.push("content policy does not allow the form endpoint");
 
 if (problems.length) {
   console.error(problems.join("\n"));
@@ -167,4 +165,45 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
     console.log(wrong.join("\n"));
     process.exit(1);
   }
+}
+
+// What the audit of 24 December 2026 found in public texts: a promise the app cannot keep, a name or address that does not exist,
+// a menu that is somewhere else, and words left over from plans. The scan covers the pages, their script and every public text file.
+{
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const wrong = [];
+  const RULES = [
+    [/never leaves? your (own )?network|stays? on your network|keeps to your network/i, "a server can be outside the network; say that things go only to the server a person chooses"],
+    [/before the first public release/i, "the first public release was 0.27.0"],
+    [/invitation email/i, "the beta is open; there are no invitations"],
+    [/https:\/\/ropework\.github\.io/i, "that address is not ours; the site is p4inz-code.github.io/ropework"],
+    [/Help, Health|see Preferences|Request beta access|Alt-drag/i, "a name the app or the site does not use"],
+    [/Tools, Files changed outside/i, "that command is in the Workspace menu"],
+    [/can undo what it did/i, "a submit cannot be undone; say that it keeps a copy"],
+    [/\b(lorem ipsum|TODO|FIXME|TBD|coming soon)\b/i, "a placeholder"],
+    [/F:[\\/]Works|C:[\\/]Users/i, "a path of a private computer"],
+    [/\bcairn\b/i, "a private code name"],
+    [/<form[\s>]|XMLHttpRequest|\bfetch\(/i, "the site has no form and its script talks to nobody"],
+  ];
+  const look = (p) => {
+    const text = readFileSync(p, "utf8");
+    for (const [re, why] of RULES) {
+      const m = re.exec(text);
+      if (m) wrong.push(`${p.slice(root.length + 1)}: "${m[0]}": ${why}`);
+    }
+  };
+  const walk = (d) => {
+    for (const n of readdirSync(d)) {
+      const p = join(d, n);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (/\.(html|js|json|txt|md|yml)$/.test(n)) look(p);
+    }
+  };
+  for (const d of ["guides", "legal", "releases", ".github", "site/data", "site/dist", "site/src"]) walk(join(root, d));
+  for (const f of ["README.md", "SECURITY.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "site/README.md", "site/site.json", "site/build.mjs"]) look(join(root, f));
+  if (wrong.length) {
+    console.log(wrong.join("\n"));
+    process.exit(1);
+  }
+  console.log("ok: no stale names, broken promises, placeholders or private paths in the public texts");
 }

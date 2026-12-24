@@ -1,11 +1,9 @@
 {
   "name": "Ropework",
   "tagline": "A calm desktop client for Perforce Helix Core",
-  "footerLine": "Your files and server details never leave your network. The app has no telemetry.",
+  "footerLine": "Your files and server details go only to the Perforce server you choose. The app has no telemetry.",
   "legalLine": "Ropework is an independent product and is not affiliated with Perforce Software.",
   "owner": "P4inz Interactive Labs",
   "year": 2026,
-  "origin": "https://p4inz-code.github.io/ropework",
-  "formEndpoint": "",
-  "contactEmail": ""
+  "origin": "https://p4inz-code.github.io/ropework"
 }

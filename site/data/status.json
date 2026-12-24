@@ -42,7 +42,7 @@
       "icon": "Box",
       "name": "Previews that stay safe",
       "state": "built",
-      "summary": "Images, text, audio and video, and 3D models (glTF, FBX, OBJ, STL, PLY, USD) with textures, animation, measuring and compare. Previews never run a file's own code."
+      "summary": "Images, text, audio and video, and 3D models (glTF, FBX, OBJ, STL, PLY, USD) with textures, animation, measuring and compare. The viewer has no access to the network or to your other files."
     },
     {
       "id": "documents",
@@ -131,7 +131,7 @@
     {
       "id": "own-client",
       "icon": "Server",
-      "name": "Ropework's own Perforce client",
+      "name": "A connection without p4",
       "state": "planned",
       "summary": "Ropework runs the free p4 command-line client. Beta 1.0.0 also has a client of our own, switched off until you choose it in Settings. Some commands still need p4.",
       "when": "Beta 1.0.0, off by default"
@@ -163,12 +163,12 @@
       {
         "icon": "Server",
         "name": "Work without the server",
-        "summary": "Start on a file while the server is away. When it is back, one list shows how each file stands and checks out only what you confirm."
+        "summary": "Start on a file while the server is away. When it is back, one list shows how each file stands, and checks out only what you confirm."
       },
       {
         "icon": "FileText",
-        "name": "Command log",
-        "summary": "Every command sent to the server, how it ended and how long it took. Filter it, copy it or save it. Passwords and tickets are never written to it."
+        "name": "A fuller command log",
+        "summary": "Every command sent to the server, how it ended and how long it took. New: filter it, copy a command, or save the log as a file. Passwords and tickets are never written to it."
       },
       {
         "id": "own-client",
@@ -194,7 +194,12 @@
       {
         "icon": "Download",
         "name": "Our own installer",
-        "summary": "It installs, updates in place, repairs and removes. It refuses a file that is not signed with our release key."
+        "summary": "It installs, updates in place, repairs and removes. It refuses files that are not signed with our release key."
+      },
+      {
+        "icon": "CircleCheck",
+        "name": "Safer with your files",
+        "summary": "Undo keeps the newer version of a file as well, the copy is taken at the moment a command runs, and Maya files are converted without running their scripts."
       }
     ]
   }

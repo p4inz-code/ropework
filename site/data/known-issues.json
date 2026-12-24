@@ -1,6 +1,16 @@
 {
   "issues": [
     {
+      "text": "Version 0.27.0 lets a Maya file (.ma, .mb) run the scripts saved inside it when you open it in the 3D view, because Maya converts the file on your computer. Until 1.0.0 is out, open only Maya files you trust. Other formats are not affected.",
+      "status": "Security",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
+      "text": "In version 0.27.0, Undo and restoring a safety copy put the old file back without keeping changes you made after it. Copy newer work somewhere else before you press Undo.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
       "text": "USD models are shown but their animation is not played.",
       "status": "Open",
       "planned": "A later release"

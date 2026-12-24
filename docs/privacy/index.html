@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; frame-src 'none'; media-src 'none'; worker-src 'none'; manifest-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Your files and server details never leave your network.">
+<meta name="description" content="Your files and server details go only to the Perforce server you choose.">
 <meta name="color-scheme" content="light dark">
-<meta name="form-endpoint" content="">
 <title>Privacy and security · Ropework</title>
 <link rel="icon" href="/ropework/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/ropework/llms.txt" title="Summary for AI agents">
@@ -22,25 +21,27 @@
 <a class="brand" href="/ropework/" aria-label="Ropework home"><img class="logo-light" src="/ropework/brand/ropework-lockup-light.svg" alt="" width="177" height="36"><img class="logo-dark" src="/ropework/brand/ropework-lockup-dark.svg" alt="" width="177" height="36"></a>
 <nav class="nav" aria-label="Main"><a href="/ropework/features/">Features</a><a href="/ropework/pricing/">Pricing</a><a href="/ropework/migrate/">Migrate</a><a href="/ropework/screens/">Screens</a><a href="/ropework/guide/">Guide</a><a href="/ropework/docs/">Docs</a><a href="/ropework/releases/">Releases</a></nav>
 <a class="btn primary small head-cta" href="/ropework/download/">Download the beta</a>
-<div class="menu"><button type="button" class="menu-btn" data-toggle="menu-panel" aria-expanded="false" aria-controls="menu-panel"><svg class="ico " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg> Menu</button><div class="menu-panel" id="menu-panel" hidden><a href="/ropework/features/">Features</a><a href="/ropework/pricing/">Pricing</a><a href="/ropework/migrate/">Migrate</a><a href="/ropework/screens/">Screens</a><a href="/ropework/guide/">Guide</a><a href="/ropework/docs/">Docs</a><a href="/ropework/releases/">Releases</a><a href="/ropework/download/">Download the beta</a><a href="/ropework/request/">Request beta access</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" data-toggle="menu-panel" aria-expanded="false" aria-controls="menu-panel"><svg class="ico " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg> Menu</button><div class="menu-panel" id="menu-panel" hidden><a href="/ropework/features/">Features</a><a href="/ropework/pricing/">Pricing</a><a href="/ropework/migrate/">Migrate</a><a href="/ropework/screens/">Screens</a><a href="/ropework/guide/">Guide</a><a href="/ropework/docs/">Docs</a><a href="/ropework/releases/">Releases</a><a href="/ropework/download/">Download the beta</a><a href="/ropework/request/">Get the beta</a></div></div>
 </div></header>
 <main id="main">
-<section class="page-title"><div class="wrap"><h1>Privacy and security</h1><p>Your files and server details never leave your network.</p></div></section>
+<section class="page-title"><div class="wrap"><h1>Privacy and security</h1><p>Your files and server details go only to the Perforce server you choose.</p></div></section>
 <section class="band"><div class="wrap">
 <div class="lists">
-<div class="card"><h3>Leaves your computer</h3>
-<p>In the beta, the app sends nothing anywhere: no telemetry, no automatic update check and no licence call. It only talks to the Perforce servers you configure.</p>
-<p>Beta 1.0.0 adds a Check for updates button. When you press it, the app asks this website for the newest version number and sends nothing about you.</p>
-<p>This website has no forms. If you open an issue on GitHub, GitHub receives what you write and your GitHub account name, under GitHub's own privacy terms. Downloads are served by GitHub too, so GitHub sees the download request. The site itself sets no cookies and has no analytics, outside scripts or outside fonts. It keeps one thing in your browser's storage, your choice of light, dark or system theme, and that never leaves your browser.</p>
-<p>Later, when licence checks go live: the licence id, the app version, a one-way device hash and a seat count, every few days. We will say so here first.</p></div>
-<div class="card"><h3>Never leaves your computer</h3>
-<p>Your files, file names and paths.</p>
-<p>Server addresses, user names, changelist descriptions and logs. A feedback bundle is built on your computer, shown to you, and saved for you to send yourself.</p></div>
+<div class="card"><h3>What leaves your computer</h3>
+<p>What you do in the app goes to the Perforce server you choose, as with any Perforce client: your user name, your password when you sign in, the files you submit or shelve, descriptions and commands. If that server is outside your network, so is this information.</p>
+<p>Nothing else is sent anywhere. There is no telemetry, no automatic update check and no licence call. Beta 1.0.0 adds a Check for updates button. When you press it, the app asks this website for the newest version number and sends nothing about you.</p>
+<p>This website has no forms, cookies, analytics, outside scripts or outside fonts. It keeps one thing in your browser's storage, your choice of light, dark or system theme. GitHub hosts the site, the downloads and the issue tracker, so GitHub sees those requests, and what you write in an issue is public.</p>
+<p>If licence checks go live later, they will send the licence id, the app version, a one-way device hash and a seat count, every few days. We will say so here first.</p></div>
+<div class="card"><h3>What stays on your computer</h3>
+<p>Your server list, workspace list, theme and other settings.</p>
+<p>The saved copy of folder lists, the safety copies of your files, a record of actions such as submit and delete, and the command log. Passwords and tickets are never written to them.</p>
+<p>The text from Send feedback, until you decide to paste it somewhere. It has no file names, server addresses or passwords.</p>
+<p>The full text is the <a href="https://github.com/p4inz-code/ropework/blob/main/legal/PRIVACY.md" rel="noopener noreferrer">privacy notice</a>.</p></div>
 </div>
 <div class="prose st11"><h2>Security</h2>
 <ul>
-<li>Passwords are never stored. They are passed once to the free <code>p4</code> client and wiped from memory; the server's login ticket is kept by <code>p4</code> in its own file.</li>
-<li>3D models open in a separate, sandboxed viewer that cannot reach the app, your files or the network.</li>
+<li>Passwords are never stored. Each is used once to sign in and then wiped from the app's memory. The server's login ticket is kept in the file the free <code>p4</code> client uses.</li>
+<li>3D models and documents open in a separate, sandboxed viewer that cannot reach the app, your files or the network. Security problems we know about in the current download are on the <a href="/ropework/known-issues/">known issues</a> page.</li>
 <li>Other programs are started only from a fixed list, with a read-only copy of the file and a time limit.</li>
 <li>Every download has a SHA-256 checksum on the <a href="/ropework/download/">download page</a>. The installers have no Windows code signature yet, so Windows asks before it runs them.</li>
 <li>Safety copies of files, kept 14 days, are encrypted with a key held by your operating system.</li>
@@ -49,8 +50,8 @@
 </main>
 <footer class="site-foot"><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="/ropework/" aria-label="Ropework home"><img class="logo-light" src="/ropework/brand/ropework-lockup-light.svg" alt="" width="148" height="30"><img class="logo-dark" src="/ropework/brand/ropework-lockup-dark.svg" alt="" width="148" height="30"></a><p class="brand-line">Your files and server details never leave your network. The app has no telemetry.</p></div>
-<div><h4>Product</h4><ul><li><a href="/ropework/features/">Features</a></li><li><a href="/ropework/screens/">Screens</a></li><li><a href="/ropework/pricing/">Pricing</a></li><li><a href="/ropework/download/">Download</a></li><li><a href="/ropework/releases/">Releases</a></li><li><a href="/ropework/known-issues/">Known issues</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/ropework/guide/">Guide and FAQ</a></li><li><a href="/ropework/docs/">Docs</a></li><li><a href="/ropework/support/">Support</a></li><li><a href="/ropework/migrate/">Migrate from P4V</a></li><li><a href="/ropework/privacy/">Privacy and security</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/ropework/contact/">Contact</a></li><li><a href="/ropework/request/">Get the beta</a></li><li><a href="/ropework/terms/">Beta terms</a></li><li><a href="/ropework/notices/">Third-party notices</a></li><li><a href="/ropework/labs/">More from P4inz</a></li></ul></div>
+<div><a class="brand" href="/ropework/" aria-label="Ropework home"><img class="logo-light" src="/ropework/brand/ropework-lockup-light.svg" alt="" width="148" height="30"><img class="logo-dark" src="/ropework/brand/ropework-lockup-dark.svg" alt="" width="148" height="30"></a><p class="brand-line">Your files and server details go only to the Perforce server you choose. The app has no telemetry.</p></div>
+<div><h4>Product</h4><ul><li><a href="/ropework/features/">Features</a></li><li><a href="/ropework/screens/">Screens</a></li><li><a href="/ropework/pricing/">Pricing</a></li><li><a href="/ropework/download/">Download</a></li><li><a href="/ropework/releases/">Releases</a></li><li><a href="/ropework/known-issues/">Known issues</a></li><li><a href="/ropework/roadmap.html">Roadmap</a></li></ul></div><div><h4>Learn</h4><ul><li><a href="/ropework/guide/">Guide and FAQ</a></li><li><a href="/ropework/docs/">Docs</a></li><li><a href="/ropework/support/">Support</a></li><li><a href="/ropework/migrate/">Migrate from P4V</a></li><li><a href="/ropework/privacy/">Privacy and security</a></li></ul></div><div><h4>Company</h4><ul><li><a href="/ropework/contact/">Contact</a></li><li><a href="/ropework/request/">Get the beta</a></li><li><a href="/ropework/terms/">Beta terms</a></li><li><a href="/ropework/notices/">Third-party notices</a></li><li><a href="/ropework/labs/">More from P4inz</a></li></ul></div>
 </div>
 <div class="foot-base"><span>Ropework is an independent product and is not affiliated with Perforce Software.</span><span class="theme" role="group" aria-label="Theme"><button type="button" data-theme-set="system" aria-pressed="true">System</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></span><span>© 2026 P4inz Interactive Labs</span></div>
 </div></footer>

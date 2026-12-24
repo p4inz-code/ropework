@@ -6,7 +6,7 @@ A calm desktop client for Perforce Helix Core, for studios: artists first, exper
 
 - **Download the beta:** https://github.com/p4inz-code/ropework/releases (installer and portable zip, with checksums)
 - **Website:** https://p4inz-code.github.io/ropework/
-- **Guides:** [`guides/`](guides/) (tester guide, studio profile, test checklist, usability walk)
+- **Guides:** [`guides/`](guides/) (the guide, studio profile, test checklist, usability walk)
 - **What changed:** [`CHANGELOG.md`](CHANGELOG.md)
 - **Questions, bugs, ideas:** [open an issue](https://github.com/p4inz-code/ropework/issues/new/choose)
 
@@ -19,7 +19,7 @@ A calm desktop client for Perforce Helix Core, for studios: artists first, exper
 | `releases/` | checksums and notes of each published version |
 
 ## Private by design
-Ropework sends no telemetry. Your files and server details never leave your network, and the beta needs no licence key. Read [Privacy and security](https://p4inz-code.github.io/ropework/privacy/).
+Ropework sends no telemetry. Your files and server details go only to the Perforce server you choose, and the beta needs no licence key. Read [Privacy and security](https://p4inz-code.github.io/ropework/privacy/).
 
 Ropework is an independent product and is not affiliated with Perforce Software.
 

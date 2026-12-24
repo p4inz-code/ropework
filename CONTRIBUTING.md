@@ -4,7 +4,7 @@ The app's source is private, so there is no code to send a pull request against 
 
 ## Test and tell us
 
-Use the beta on a real or sample depot and open an issue for anything that broke, confused you or felt slow. The [tester guide](guides/tester-guide.md) lists what we most want to hear about. Short reports with exact steps are the most useful.
+Use the beta on a real or sample depot and open an issue for anything that broke, confused you or felt slow. The [guide](guides/GUIDE.md#for-testers) lists what we most want to hear about. Short reports with exact steps are the most useful.
 
 ## Fix the guides or the website
 

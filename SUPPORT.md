@@ -14,7 +14,7 @@ The Ropework version (Help, About), the version of your Perforce server, what yo
 
 **Windows says it protected my PC.** The installers are not code-signed yet. Check the checksum on the release, then choose More info and Run anyway.
 
-**Ropework cannot find p4.** Ropework uses the free `p4` command-line client from Perforce and does not ship it. The first start tells you where it looked and lets you type the path.
+**Ropework cannot find p4.** Ropework uses the free `p4` command-line client from Perforce and does not ship it. The first start tells you where it looked and lets you type the path. Beta 1.0.0, which is being tested now, can also connect without `p4`.
 
 **Do I need a licence key?** No. The beta is free and never blocks anything. A key, if you enter one, is only recorded on your computer.
 

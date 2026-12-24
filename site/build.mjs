@@ -9,7 +9,6 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 const site = JSON.parse(read("site.json"));
 const base = (process.env.SITE_BASE || "").replace(/\/$/, ""); // "/ropework" when the site lives under a project path (GitHub Pages project site)
 const rebase = (text) => (base ? text.replace(/(href|src|action)="\//g, `$1="${base}/`).replace(/url\("\//g, `url("${base}/`) : text);
-if (process.env.SITE_FORM_ENDPOINT) site.formEndpoint = process.env.SITE_FORM_ENDPOINT; // for tests only
 const icons = JSON.parse(read("src/icons.json"));
 const FIRST_PUBLIC = [0, 27, 0]; // the website tracks releases from release candidate 1 on; earlier history is not shown
 const vnum = (v) => v.split(".").map(Number);
@@ -99,7 +98,7 @@ const NAV = [
   ["Releases", "/releases/"],
 ];
 const FOOT = {
-  Product: [["Features", "/features/"], ["Screens", "/screens/"], ["Pricing", "/pricing/"], ["Download", "/download/"], ["Releases", "/releases/"], ["Known issues", "/known-issues/"]],
+  Product: [["Features", "/features/"], ["Screens", "/screens/"], ["Pricing", "/pricing/"], ["Download", "/download/"], ["Releases", "/releases/"], ["Known issues", "/known-issues/"], ["Roadmap", "/roadmap.html"]],
   Learn: [["Guide and FAQ", "/guide/"], ["Docs", "/docs/"], ["Support", "/support/"], ["Migrate from P4V", "/migrate/"], ["Privacy and security", "/privacy/"]],
   Company: [["Contact", "/contact/"], ["Get the beta", "/request/"], ["Beta terms", "/terms/"], ["Third-party notices", "/notices/"], ["More from P4inz", "/labs/"]],
 };
@@ -121,7 +120,6 @@ function shell({ path, title, description, body, hero, ld }) {
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="${esc(description ?? site.tagline)}">
 <meta name="color-scheme" content="light dark">
-<meta name="form-endpoint" content="${esc(site.formEndpoint)}">
 <title>${esc(full)}</title>
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI agents">
@@ -136,7 +134,7 @@ function shell({ path, title, description, body, hero, ld }) {
 <a class="brand" href="/" aria-label="${esc(site.name)} home"><img class="logo-light" src="/brand/ropework-lockup-light.svg" alt="" width="177" height="36"><img class="logo-dark" src="/brand/ropework-lockup-dark.svg" alt="" width="177" height="36"></a>
 <nav class="nav" aria-label="Main">${nav}</nav>
 <a class="btn primary small head-cta" href="/download/">Download the beta</a>
-<div class="menu"><button type="button" class="menu-btn" data-toggle="menu-panel" aria-expanded="false" aria-controls="menu-panel">${ico("Menu")} Menu</button><div class="menu-panel" id="menu-panel" hidden>${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}<a href="/download/">Download the beta</a><a href="/request/">Request beta access</a></div></div>
+<div class="menu"><button type="button" class="menu-btn" data-toggle="menu-panel" aria-expanded="false" aria-controls="menu-panel">${ico("Menu")} Menu</button><div class="menu-panel" id="menu-panel" hidden>${NAV.map(([t, h]) => `<a href="${h}">${t}</a>`).join("")}<a href="/download/">Download the beta</a><a href="/request/">Get the beta</a></div></div>
 </div></header>
 <main id="main">
 ${hero ?? `<section class="page-title"><div class="wrap"><h1>${esc(title)}</h1>${description ? `<p>${esc(description)}</p>` : ""}</div></section>`}
@@ -180,7 +178,7 @@ page("/", {
   description: site.tagline,
   hero: `<section class="hero"><div class="wrap">
 <div class="hero-say"><h1>Version control that stays calm when the files are huge</h1>
-<div class="hero-side"><p class="lead">Ropework is a desktop client for Perforce Helix Core, made for Unreal artists and tech artists. It shows what will happen before it happens, can undo what it did, and keeps your files and server details on your network.</p>
+<div class="hero-side"><p class="lead">Ropework is a desktop client for Perforce Helix Core, made for Unreal artists and tech artists. It shows what will happen before it happens, keeps a copy of your files so you can undo, and talks only to the server you choose.</p>
 <div class="cta-row"><a class="btn primary" href="/download/">Download the free beta</a><a class="btn" href="/features/">See what it does</a></div>
 <p class="facts">Windows 11 now, Ubuntu 24.04 next. Works with your existing server.</p></div></div>
 <div class="viewer" data-viewer>
@@ -193,9 +191,9 @@ page("/", {
     { icon: "LayoutGrid", name: "Artists first", summary: "Big thumbnails, the lock in plain words, and two buttons: Get latest and Submit. Experts switch to the Full layout in the same window." },
     { icon: "Eye", name: "It shows before it does", summary: "Every Get latest, revert and unshelve lists what it will touch first." },
     { icon: "Undo2", name: "Undo for 14 days", summary: "Before anything that could lose work, it saves a copy. Undo is in the message that follows." },
-    { icon: "ShieldCheck", name: "It keeps to your network", summary: "Your files and server details stay with you. The app sends no telemetry and never checks for updates by itself." },
+    { icon: "ShieldCheck", name: "It talks to your server only", summary: "Your files and server details go to the Perforce server you choose and nowhere else. The app sends no telemetry and never checks for updates by itself." },
   ]))}</section>
-${next ? `<section class="band tint edge">${side(`${next.name} is being tested`, `<p>It is not out yet. The <a href="/download/">download</a> is ${esc(releases[0].version)} until it is ready.</p><p><a class="btn" href="/features/#next">All of ${esc(next.name.toLowerCase())}</a></p>`, `<figure class="sfig">${shot("24-labels", "Labels: a list of labels, and the files and versions in the one that is chosen.")}<figcaption>Labels, one of the new screens. ${esc(next.name)} also adds jobs, a command log and work without the server.</figcaption></figure>`)}</section>` : ""}
+${next ? `<section class="band tint edge">${side(`${next.name} is being tested`, `<p>It is not out yet. The <a href="/download/">download</a> is ${esc(releases[0].version)} until it is ready.</p><p><a class="btn" href="/features/#next">All of ${esc(next.name.toLowerCase())}</a></p>`, `<figure class="sfig">${shot("24-labels", "Labels: a list of labels, and the files and versions in the one that is chosen.")}<figcaption>Labels, one of the new screens. ${esc(next.name)} also adds jobs, a fuller command log and work without the server.</figcaption></figure>`)}</section>` : ""}
 <section class="band edge">${side("Made for big assets", `<p><a class="btn" href="/features/">All features</a></p>`, ledger([
     { icon: "Box", name: "3D models in the window", summary: "glTF, FBX, OBJ, STL, PLY and USD open in a sandboxed viewer, with textures, animation and measuring. Low, Mid and High quality fit it to your computer." },
     { icon: "Shuffle", name: "Compare two versions", summary: "Lay an older version of a model over a newer one with the changes in heat colours, or slide a divider between them." },
@@ -249,8 +247,8 @@ page("/migrate/", {
   body: `<section class="band"><div class="wrap split">
 <ol class="steps">
 <li><h3>Install next to P4V</h3><p>Same server, same workspaces, nothing to convert. Use both side by side while you switch.</p></li>
-<li><h3>Sign in to your server</h3><p>The first start finds the free <code>p4</code> command-line client, asks for your server and user, and lists your workspaces.</p></li>
-<li><h3>Learn the few differences</h3><p>Files show their state in words, a button that cannot run says why, and Get latest shows what it will change first. The <a href="/docs/tester-guide/">tester guide</a> walks through it.</p></li>
+<li><h3>Sign in to your server</h3><p>The first start finds the free <code>p4</code> command-line client, asks for your server and user, and lets you pick how it looks. Your workspaces are under Spaces.</p></li>
+<li><h3>Learn the few differences</h3><p>Files show their state in words, a button that cannot run says why, and Get latest shows what it will change first. The <a href="/guide/#everyday-work">guide</a> walks through it.</p></li>
 <li><h3>Roll out to the studio</h3><p>Each person installs it on their own, and the beta needs no key. A studio profile can already lock settings with a reason, fix the starting layout and set description rules. Sharing one profile from the depot is still to come.</p></li>
 </ol>
 <div><h2 class="section" style="font-size:22px">What carries over</h2>
@@ -258,7 +256,7 @@ page("/migrate/", {
 <tr><td>Server, workspaces and files</td><td>Used as they are: nothing is converted or moved</td></tr>
 <tr><td>Connections and favourites</td><td>Entered once (importing them is planned)</td></tr>
 <tr><td>Custom tools, bookmarks, shortcuts</td><td>Not imported yet; planned for a later release</td></tr>
-<tr><td>Passwords</td><td>Never stored: you sign in again, and the server's ticket is kept by <code>p4</code></td></tr>
+<tr><td>Passwords</td><td>Never stored: you sign in again, and the server's ticket is kept in the file <code>p4</code> uses</td></tr>
 </tbody></table></div>
 </div></section>`,
 });
@@ -311,7 +309,7 @@ ${
 </div></section>`,
 });
 
-// ---------------------------------------------------------------- Request beta access (W06)
+// ---------------------------------------------------------------- Get the beta (W06)
 page("/request/", {
   title: "Get the beta",
   description: "The beta is free and open: download it, install it, and tell us what you find.",
@@ -326,22 +324,24 @@ page("/request/", {
 // ---------------------------------------------------------------- Privacy and security (W07)
 page("/privacy/", {
   title: "Privacy and security",
-  description: "Your files and server details never leave your network.",
+  description: "Your files and server details go only to the Perforce server you choose.",
   body: `<section class="band"><div class="wrap">
 <div class="lists">
-<div class="card"><h3>Leaves your computer</h3>
-<p>In the beta, the app sends nothing anywhere: no telemetry, no automatic update check and no licence call. It only talks to the Perforce servers you configure.</p>${next ? `
-<p>${esc(next.name)} adds a Check for updates button. When you press it, the app asks this website for the newest version number and sends nothing about you.</p>` : ""}
-<p>This website has no forms. If you open an issue on GitHub, GitHub receives what you write and your GitHub account name, under GitHub's own privacy terms. Downloads are served by GitHub too, so GitHub sees the download request. The site itself sets no cookies and has no analytics, outside scripts or outside fonts. It keeps one thing in your browser's storage, your choice of light, dark or system theme, and that never leaves your browser.</p>
-<p>Later, when licence checks go live: the licence id, the app version, a one-way device hash and a seat count, every few days. We will say so here first.</p></div>
-<div class="card"><h3>Never leaves your computer</h3>
-<p>Your files, file names and paths.</p>
-<p>Server addresses, user names, changelist descriptions and logs. A feedback bundle is built on your computer, shown to you, and saved for you to send yourself.</p></div>
+<div class="card"><h3>What leaves your computer</h3>
+<p>What you do in the app goes to the Perforce server you choose, as with any Perforce client: your user name, your password when you sign in, the files you submit or shelve, descriptions and commands. If that server is outside your network, so is this information.</p>
+<p>Nothing else is sent anywhere. There is no telemetry, no automatic update check and no licence call.${next ? ` ${esc(next.name)} adds a Check for updates button. When you press it, the app asks this website for the newest version number and sends nothing about you.` : ""}</p>
+<p>This website has no forms, cookies, analytics, outside scripts or outside fonts. It keeps one thing in your browser's storage, your choice of light, dark or system theme. GitHub hosts the site, the downloads and the issue tracker, so GitHub sees those requests, and what you write in an issue is public.</p>
+<p>If licence checks go live later, they will send the licence id, the app version, a one-way device hash and a seat count, every few days. We will say so here first.</p></div>
+<div class="card"><h3>What stays on your computer</h3>
+<p>Your server list, workspace list, theme and other settings.</p>
+<p>The saved copy of folder lists, the safety copies of your files, a record of actions such as submit and delete, and the command log. Passwords and tickets are never written to them.</p>
+<p>The text from Send feedback, until you decide to paste it somewhere. It has no file names, server addresses or passwords.</p>
+<p>The full text is the <a href="https://github.com/p4inz-code/ropework/blob/main/legal/PRIVACY.md" rel="noopener">privacy notice</a>.</p></div>
 </div>
 <div class="prose" style="margin-top:36px"><h2>Security</h2>
 <ul>
-<li>Passwords are never stored. They are passed once to the free <code>p4</code> client and wiped from memory; the server's login ticket is kept by <code>p4</code> in its own file.</li>
-<li>3D models open in a separate, sandboxed viewer that cannot reach the app, your files or the network.</li>
+<li>Passwords are never stored. Each is used once to sign in and then wiped from the app's memory. The server's login ticket is kept in the file the free <code>p4</code> client uses.</li>
+<li>3D models and documents open in a separate, sandboxed viewer that cannot reach the app, your files or the network. Security problems we know about in the current download are on the <a href="/known-issues/">known issues</a> page.</li>
 <li>Other programs are started only from a fixed list, with a read-only copy of the file and a time limit.</li>
 <li>Every download has a SHA-256 checksum on the <a href="/download/">download page</a>. The installers have no Windows code signature yet, so Windows asks before it runs them.</li>
 <li>Safety copies of files, kept 14 days, are encrypted with a key held by your operating system.</li>
@@ -352,7 +352,7 @@ page("/privacy/", {
 // ---------------------------------------------------------------- Docs (W08, W09)
 page("/docs/", {
   title: "Docs",
-  description: "Guides for testers. More arrive as they are written.",
+  description: "How to use Ropework, what to test, and what is still missing.",
   body: `<section class="band"><div class="wrap"><ul class="doc-list">
 <li><a href="/guide/">Guide and FAQ<span>Install, a tour, everyday work, what testers should try, and the questions people ask.</span></a></li>
 <li><a href="/migrate/">Migrate from P4V<span>Four steps, and what carries over.</span></a></li>
@@ -360,6 +360,7 @@ page("/docs/", {
 <li><a href="/known-issues/">Known issues<span>What is not working yet and when it is planned.</span></a></li>
 </ul></div></section>`,
 });
+const legal = (f) => readFileSync(join(root, "..", "legal", f), "utf8").replace(/\r\n/g, "\n").replace(/\]\(https:\/\/p4inz-code\.github\.io\/ropework\//g, "](/");
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const GUIDE_SRC = readFileSync(join(root, "..", "guides", "GUIDE.md"), "utf8")
   .replace(/\]\(\.\.\/([A-Z]+\.md)\)/g, "](https://github.com/p4inz-code/ropework/blob/main/$1)")
@@ -447,8 +448,8 @@ page("/contact/", {
 // ---------------------------------------------------------------- Beta terms
 page("/terms/", {
   title: "Beta terms",
-  description: "The terms for the beta. They are a draft and are replaced after review.",
-  body: `<section class="band"><div class="wrap"><div class="notice warn" style="margin:0 0 28px">${ico("TriangleAlert")}<p><strong>Draft for the beta.</strong> These terms are replaced by reviewed text before the first public release.</p></div><div class="prose">${md(read("data/beta-notice.md").replace(/^# .*\n/, ""))}</div></div></section>`,
+  description: "The rules for using the beta.",
+  body: `<section class="band"><div class="wrap"><div class="notice warn" style="margin:0 0 28px">${ico("TriangleAlert")}<p><strong>Draft for the beta.</strong> Reviewed terms will replace these before paid plans open.</p></div><div class="prose">${md(legal("TERMS.md").replace(/^# .*\n/, "").replace(/^This is a draft .*\n/m, ""))}</div></div></section>`,
 });
 
 
@@ -494,7 +495,7 @@ page("/support/", {
 <h3>Windows says it protected my PC.</h3>
 <p>The installers are not code-signed yet. Check the checksum on the <a href="/download/">download page</a>, then choose More info and Run anyway.</p>
 <h3>Ropework cannot find p4.</h3>
-<p>Ropework uses the free p4 command-line client from Perforce and does not bundle it. The first start tells you where it looked and lets you type the path.</p>
+<p>Ropework uses the free p4 command-line client from Perforce and does not bundle it. The first start tells you where it looked and lets you type the path.${next ? ` ${esc(next.name)} can also connect without p4.` : ""}</p>
 <h3>Do I need a licence key?</h3>
 <p>No. The beta is free and never blocks anything. A key is only recorded on your computer.</p>
 <h3>I reverted something by mistake.</h3>
@@ -542,6 +543,15 @@ page("/labs/", {
 <ul class="labs">${LABS.map((x) => `<li><a href="${esc(x.url)}" rel="noopener"><strong>${esc(x.name)}</strong></a>${x.text ? `. ${esc(x.text)}` : ""}</li>`).join("")}</ul>
 <p>The code and releases of all public projects are on <a href="https://github.com/p4inz-code" rel="noopener">GitHub</a>.</p>
 </div></section>`,
+});
+
+// ---------------------------------------------------------------- Roadmap (from data/status.json, like every other claim)
+page("/roadmap.html", {
+  title: "Roadmap",
+  description: "What is out, what is being tested, and what comes after it. There are no dates: a release ships when it is ready.",
+  body: `<section class="band">${side("Out now", `<p>Version ${esc(status.asOf)}, free to <a href="/download/">download</a>.</p>`, `<ul class="names">${today.map((f) => `<li>${esc(f.name)}${f.state === "partial" ? " (in part)" : ""}</li>`).join("")}</ul><p class="muted after"><a href="/features/">What each one does</a></p>`)}</section>
+${next ? `<section class="band tint edge">${side("Being tested", `<p>${esc(next.name)}. Built, not out yet.</p>`, `<ul class="names">${next.items.map((f) => `<li>${esc(f.name)}</li>`).join("")}</ul><p class="muted after"><a href="/features/#next">What each one does</a></p>`)}</section>` : ""}
+<section class="band edge">${side("Later", `<p>Planned, not built or not ready yet.</p>`, ledger(coming.map((f) => ({ ...f, extra: f.when ? `<p class="left">${esc(f.when)}</p>` : "" }))))}</section>`,
 });
 
 // ---------------------------------------------------------------- 404
@@ -598,7 +608,7 @@ writeFileSync(join(dist, "llms.txt"), `# Ropework
 ## What changed
 - [Releases](${ORIGIN}/releases/)
 - [Changelog on GitHub](https://github.com/p4inz-code/ropework/blob/main/CHANGELOG.md)
-- [Roadmap](${ORIGIN}/roadmap.html)
+- [Roadmap](${ORIGIN}/roadmap.html): what is out, what is being tested, what comes later
 
 ## Source of truth
 - [Repository with releases, guides and issues](https://github.com/p4inz-code/ropework)
