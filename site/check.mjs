@@ -147,3 +147,24 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
     process.exit(1);
   }
 }
+
+// The look the owner refuses (rule 2) and motion nobody asked for (WCAG 2.2.2): these were on the live site until beta 1.0.0.
+{
+  const here = dirname(fileURLToPath(import.meta.url));
+  const css = readFileSync(join(here, "src", "site.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const wrong = [];
+  for (const [re, why] of [
+    [/gradient\(/, "a gradient"],
+    [/border-radius:\s*9{2,}px/, "a pill shape"],
+    [/backdrop-filter|filter:\s*blur/, "frosted glass"],
+    [/\binfinite\b/, "motion that repeats by itself"],
+    [/text-transform:\s*uppercase/, "a heading in capitals"],
+  ]) if (re.test(css)) wrong.push(`src/site.css: ${why}`);
+  // every moving rule sits inside "no-preference", so reduced motion gets none of it
+  const still = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}/g, "").replace(/@media \(prefers-reduced-motion: reduce\)[^\n]*/g, "").replace(/\.qa-q::after \{[^}]*\}/, "");
+  if (/\b(animation|transition):/.test(still)) wrong.push("src/site.css: an animation or transition outside the reduced-motion guard");
+  if (wrong.length) {
+    console.log(wrong.join("\n"));
+    process.exit(1);
+  }
+}

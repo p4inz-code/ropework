@@ -1,6 +1,6 @@
 {
   "asOf": "0.27.0",
-  "note": "The single source for what is built and what is not. The features page, the known issues page and the guide's pointer all read this file. Update it in every release; the build stops if asOf is not the newest release.",
+  "note": "The single source for what is built and what is not. The home page, features, releases, known issues and the guide's pointer all read this file. Update it in every release; the build stops if asOf is not the newest release. `next` is the version being tested now; remove it when that version is published.",
   "features": [
     {
       "id": "artist-layout",
@@ -85,7 +85,8 @@
       "name": "Works offline",
       "state": "partial",
       "summary": "When the server is out of reach, folders you opened before stay readable from the saved copy.",
-      "left": "Queuing the edits you make while offline."
+      "left": "Starting work on a file while the server is away. Beta 1.0.0 adds it.",
+      "when": "Beta 1.0.0"
     },
     {
       "id": "studio-profile",
@@ -93,7 +94,8 @@
       "name": "Studio profiles",
       "state": "partial",
       "summary": "A studio can lock settings, each lock with a reason, fix the starting layout, and set a description template with rules.",
-      "left": "Columns, saved views, menus, signing and sharing a profile from the depot."
+      "left": "An editor to make a profile (beta 1.0.0 adds it). Columns, saved views, menus, signing, and sharing a profile from the depot come later.",
+      "when": "In part with beta 1.0.0"
     },
     {
       "id": "doctor",
@@ -107,8 +109,8 @@
       "icon": "ListChecks",
       "name": "Labels and jobs",
       "state": "planned",
-      "summary": "Pick, apply and look up labels and jobs without leaving the file you are working on.",
-      "when": "Not scheduled"
+      "summary": "Find a label and get exactly its versions. Find jobs with your studio's own fields and link them to a changelist.",
+      "when": "Beta 1.0.0"
     },
     {
       "id": "extensions",
@@ -124,14 +126,14 @@
       "name": "Review workspace",
       "state": "planned",
       "summary": "Preview, annotate and decide in a read-only workspace.",
-      "when": "After 1.0"
+      "when": "After the beta"
     },
     {
       "id": "own-client",
       "icon": "Server",
       "name": "Ropework's own Perforce client",
       "state": "planned",
-      "summary": "Today Ropework runs the free p4 command-line client. We have written a client of our own and are testing it side by side with p4 on our own test servers. It is not in any release, and it will not be until those tests and a legal review are done.",
+      "summary": "Ropework runs the free p4 command-line client. We are also working on a client of our own. It is not part of any public release, and it will not be before a legal review is done.",
       "when": "Not scheduled"
     },
     {
@@ -142,5 +144,52 @@
       "summary": "An AppImage and a .deb now build. They still need testing on a real Ubuntu 24.04 desktop before they are published, so there is no Linux download yet.",
       "when": "Next, after testing"
     }
-  ]
+  ],
+  "next": {
+    "version": "1.0.0",
+    "name": "Beta 1.0.0",
+    "items": [
+      {
+        "id": "labels-jobs",
+        "icon": "BookmarkCheck",
+        "name": "Labels",
+        "summary": "Find a label, see its files, and get exactly those versions after a preview. Compare two labels, or put one away and bring it back."
+      },
+      {
+        "icon": "ListChecks",
+        "name": "Jobs",
+        "summary": "Search with your studio's own fields and save the search. Edit a job or link it to a changelist. If somebody else changed the job in the meantime, you see that before anything is saved."
+      },
+      {
+        "icon": "Server",
+        "name": "Work without the server",
+        "summary": "Start on a file while the server is away. When it is back, one list shows how each file stands and checks out only what you confirm."
+      },
+      {
+        "icon": "FileText",
+        "name": "Command log",
+        "summary": "Every command sent to the server, how it ended and how long it took. Filter it, copy it or save it. Passwords and tickets are never written to it."
+      },
+      {
+        "icon": "Building2",
+        "name": "Studio profile editor",
+        "summary": "Choose what to lock and which rules a description must meet, then save the profile as a file for your people."
+      },
+      {
+        "icon": "ShieldCheck",
+        "name": "Sign in inside the app",
+        "summary": "Change server, confirm a server's key, sign in and sign out without a terminal. Servers in Unicode mode work too."
+      },
+      {
+        "icon": "Box",
+        "name": "A fuller 3D view",
+        "summary": "A tool bar and tool rail with words, a timeline for animation, and up to nine saved views."
+      },
+      {
+        "icon": "Download",
+        "name": "Our own installer",
+        "summary": "It installs, updates in place, repairs and removes. It refuses a file that is not signed with our release key."
+      }
+    ]
+  }
 }

@@ -15,7 +15,9 @@ What stays on your computer:
 
 Passwords are never stored. The p4 client holds its own ticket, and anything else the app must remember goes into the operating system's key store.
 
-The one exception: if you enter a licence key, the app contacts the licence service to confirm it. The beta needs no key, so this does not happen unless you choose to. The check sends the key and the app version, and nothing from your depot.
+The one exception starts with beta 1.0.0: if you press Check for updates, the app asks this website which version is the newest. It sends nothing about you or your depot, and it never checks by itself. Version 0.27.0 has no update check.
+
+The beta needs no licence key. If you enter one, it is checked and recorded on your computer and is not sent anywhere. If that changes later, this notice changes first.
 
 Send feedback builds a text on your screen with the app version and recent command names. It has no file names, server addresses or passwords. Nothing is sent. You decide whether to copy it into an issue.
 

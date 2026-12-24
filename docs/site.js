@@ -236,39 +236,54 @@
   }
 
 
-  // ---- buttons: a small pull towards the pointer on the main ones (fine pointers only), and a brief ring when pressed
-  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  document.querySelectorAll(".btn").forEach(function (b) {
-    if (!calm) {
-      b.addEventListener("pointerdown", function () {
-        b.classList.remove("pop");
-        void b.offsetWidth;
-        b.classList.add("pop");
-      });
-      b.addEventListener("animationend", function () {
-        b.classList.remove("pop");
+  // ---- home: the picture viewer (without a script the first picture stays). Arrow keys, Home and End move between the tabs.
+  document.querySelectorAll("[data-viewer]").forEach(function (v) {
+    var list = v.querySelector("[role=tablist]");
+    var all = Array.prototype.slice.call(list.querySelectorAll("[role=tab]"));
+    function show(tab) {
+      all.forEach(function (t) {
+        var on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).classList.toggle("on", on);
       });
     }
-    if (calm || !fine || !b.classList.contains("primary")) return;
-    b.classList.add("magnet");
-    b.addEventListener("pointermove", function (e) {
-      var r = b.getBoundingClientRect();
-      var x = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-      var y = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-      b.style.setProperty("--mx", Math.max(-1, Math.min(1, x)) * 5 + "px");
-      b.style.setProperty("--my", Math.max(-1, Math.min(1, y)) * 3 + "px");
+    all.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(t); });
+      t.addEventListener("keydown", function (e) {
+        var to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        var n = all[(to + all.length) % all.length];
+        show(n);
+        n.focus();
+      });
     });
-    b.addEventListener("pointerleave", function () {
-      b.style.setProperty("--mx", "0px");
-      b.style.setProperty("--my", "0px");
-    });
+    list.hidden = false;
   });
 
+  // ---- pictures and the lines between parts arrive once, when they come into view. What is on the first screen never waits.
+  if ("IntersectionObserver" in window && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var arrive = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.remove("wait");
+          arrive.unobserve(e.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    document.querySelectorAll(".sfig, .band.edge").forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.classList.add("wait");
+      arrive.observe(el);
+    });
+  }
 
   // ---- pictures: no right-click menu and no dragging on them. This only deters casual saving; anything a browser shows can be copied.
   document.addEventListener("contextmenu", function (e) {
-    if (e.target && e.target.closest && e.target.closest("img, picture, .deck")) e.preventDefault();
+    if (e.target && e.target.closest && e.target.closest("img, picture")) e.preventDefault();
   });
   document.addEventListener("dragstart", function (e) {
     if (e.target && e.target.tagName === "IMG") e.preventDefault();

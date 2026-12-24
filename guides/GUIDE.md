@@ -137,7 +137,7 @@ Select a picture, a text file, an audio file or a video and it previews on the r
 
 For a 3D model, choose Open 3D view. It opens a full-window workspace that reads glTF, FBX, OBJ, STL, PLY and USD, and Blender and Maya files too if those programs are installed. It moves like Maya: left drag turns, middle drag pans, right drag or the wheel zooms, and F frames the model. You can compare two versions, measure and save a picture. Statistics are on the right.
 
-An Unreal asset shows only its saved thumbnail. That is on purpose for now.
+An Unreal asset shows a plain icon for now, not its thumbnail. Open in starts your editor with a read-only copy.
 
 Files that other people made open in a sandbox with no network and no storage, so a bad file cannot reach out of it.
 
@@ -232,7 +232,7 @@ A band says so. You can read the folders you opened before, from the saved copy,
 
 ### Will Ropework have its own Perforce client?
 
-That is the plan, but it has not started. Today Ropework runs the free `p4` command-line client for every server command. Replacing it with a client of our own is a decided direction, and the layer it would plug into is already built. Research, a legal read and a schedule are still to do, and no code exists for it yet. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
+That is the plan. Today Ropework runs the free `p4` command-line client for every server command. We are working on a client of our own. It is not part of any public release, and it will not be before a legal review is done. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
 
 ### Does it work on Linux or Mac?
 

@@ -1,6 +1,6 @@
 # Ropework website
 
-The public site for Ropework, at https://ropework.github.io. Plain static HTML and CSS built by one script, nothing loaded from another address, no cookies, no analytics.
+The public site for Ropework, at https://p4inz-code.github.io/ropework/. Plain static HTML and CSS built by one script, nothing loaded from another address, no cookies, no analytics.
 
 ```
 node build.mjs     # builds dist/
@@ -17,4 +17,4 @@ node check.mjs     # checks dist/: no outside addresses, links work, one h1 per 
 `worker/` is the small function behind the Request beta access and Contact forms (Resend, free tier). See `worker/README.md`. The Resend key is a secret of the function and must never be added to this repository, which is public.
 
 ## Publishing
-GitHub Pages builds and publishes on every push to `main` (`.github/workflows/pages.yml`); the workflow fails if `check.mjs` fails.
+GitHub Pages serves the `docs/` folder of `main`. Build with `SITE_BASE=/ropework node build.mjs`, run `node check.mjs`, copy `dist/` over `docs/` and push. The `site-check` workflow builds and checks it again on every push.

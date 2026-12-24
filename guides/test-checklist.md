@@ -5,7 +5,7 @@ For anyone testing Ropework by hand. These are the things only a person can judg
 **The bar:** an expert understands Ropework after a 5-minute tour. Apple and Notion level of care. If you hesitate for more than three seconds anywhere, write down where.
 
 ## 0. Setup
-- [ ] Install from `Ropework Setup <version>.exe` on a clean Windows 11 account; then try the portable zip on another folder.
+- [ ] Install from `Ropework-Setup-<version>.exe` on a clean Windows 11 account; then try the portable zip on another folder.
 - [ ] A test server is running (a local p4d, or your studio's). Note its version.
 - [ ] You have a few files of each kind: text, images, a 3D model (glb, fbx), a PDF, a Word and an Excel file.
 

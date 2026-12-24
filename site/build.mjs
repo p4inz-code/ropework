@@ -17,6 +17,9 @@ const newer = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return 
 const releases = JSON.parse(read("data/releases.json")).filter((r) => newer(vnum(r.version), FIRST_PUBLIC));
 const downloads = JSON.parse(read("data/downloads.json"));
 const known = JSON.parse(read("data/known-issues.json"));
+const status = JSON.parse(read("data/status.json"));
+const next = status.next; // the version being tested now, if there is one
+if (next && newer(vnum(releases[0].version), vnum(next.version))) throw new Error(`data/status.json still calls ${next.version} the next version, but ${releases[0].version} is out. Move its items into features and remove "next".`);
 const dist = join(root, process.env.SITE_OUT ?? "dist");
 rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
@@ -46,7 +49,7 @@ function md(src) {
         close();
         code = [];
       } else {
-        out.push(`<pre class="code"><code>${esc(code.join("\n"))}</code></pre>`);
+        out.push(`<pre class="code" tabindex="0"><code>${esc(code.join("\n"))}</code></pre>`);
         code = null;
       }
       continue;
@@ -154,57 +157,64 @@ ${foot}
 const pages = [];
 const page = (path, o) => pages.push({ path, ...o });
 
+// ---------------------------------------------------------------- shared parts
+// a picture of the app: the light and the dark one, the theme shows the right one
+const shot = (id, alt) => ["light", "dark"].map((c) => `<img class="shot-${c}" src="/screens/${id}-${c}.webp" alt="${esc(alt)}" width="1280" height="800" loading="lazy" decoding="async">`).join("");
+// ruled rows: icon, name, words
+const ledger = (rows) => `<ul class="ledger">${rows.map((r) => `<li>${ico(r.icon)}<h3>${esc(r.name)}</h3><div><p>${esc(r.summary)}</p>${r.extra ?? ""}</div></li>`).join("")}</ul>`;
+// a heading with its note on the left, the rows on the right
+const side = (title, note, body, id = "") => `<div class="wrap side"${id ? ` id="${id}"` : ""}><div class="side-head"><h2>${esc(title)}</h2>${note}</div><div>${body}</div></div>`;
+
 // ---------------------------------------------------------------- Home (W01)
+const SHOWN = `The pictures show ${next ? next.name.toLowerCase() : "the beta"} with the files of a made-up studio.${next ? ` The ${releases[0].version} download looks a little different.` : ""}`;
+const VIEW = [
+  ["01-artist-grid", "Artist layout", "The Artist layout: files as cards, each saying in words what state it is in."],
+  ["12-get-latest", "Get latest", "The Get latest dialog, listing new and updated files and any conflict before anything changes."],
+  ["22-revision-graph", "Revision graph", "The revision graph, with branches and merges drawn as shapes."],
+  ["23-3d-view", "3D view", "The read-only 3D view: a rope made fast on a cleat, with its statistics on the right."],
+];
 const HOME_LD = {"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://p4inz-code.github.io/ropework/#app", "name": "Ropework", "description": "A desktop client for Perforce Helix Core for studios. Artists first, experts in the same window. Free beta for Windows 11.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 11", "url": "https://p4inz-code.github.io/ropework/", "downloadUrl": "https://github.com/p4inz-code/ropework/releases", "softwareHelp": {"@type": "WebPage", "url": "https://p4inz-code.github.io/ropework/support/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "The beta is free."}, "publisher": {"@id": "https://p4inz-code.github.io/ropework/#org"}}, {"@type": "Organization", "@id": "https://p4inz-code.github.io/ropework/#org", "name": "P4inz Interactive Labs", "url": "https://github.com/p4inz-code", "founder": {"@type": "Person", "name": "Atharva Patil", "url": "https://github.com/p4inz-code"}, "sameAs": ["https://github.com/p4inz-code", "https://p4inz-code.github.io/kanvaz/", "https://p4inz-code.github.io/outlinedesk/", "https://p4inz-code.github.io/nexus-desktop/"]}]};
 page("/", {
   ld: HOME_LD,
   title: "Home",
   description: site.tagline,
-  hero: `<section class="hero"><div class="wrap hero-grid"><div>
-<p class="eyebrow">${esc(site.tagline)}</p>
-<h1>Version control that stays calm when the files are huge</h1>
-<p class="lead">Ropework is for Unreal artists and tech artists. It shows what will happen before it happens, undoes what it did, and keeps your files and server details on your network.</p>
-<div class="cta-row"><a class="btn primary" href="/download/">Download the free beta</a><a class="btn" href="/pricing/">See pricing</a></div>
-<p class="facts">Windows 11 now, Ubuntu 24.04 next · works with your existing server · no telemetry</p>
+  hero: `<section class="hero"><div class="wrap">
+<div class="hero-say"><h1>Version control that stays calm when the files are huge</h1>
+<div class="hero-side"><p class="lead">Ropework is a desktop client for Perforce Helix Core, made for Unreal artists and tech artists. It shows what will happen before it happens, can undo what it did, and keeps your files and server details on your network.</p>
+<div class="cta-row"><a class="btn primary" href="/download/">Download the free beta</a><a class="btn" href="/features/">See what it does</a></div>
+<p class="facts">Windows 11 now, Ubuntu 24.04 next. Works with your existing server.</p></div></div>
+<div class="viewer" data-viewer>
+<div class="viewer-tabs" role="tablist" aria-label="Screens of Ropework" hidden>${VIEW.map(([id, name], n) => `<button type="button" role="tab" id="vt-${id}" aria-controls="vp-${id}" aria-selected="${n === 0}"${n ? ' tabindex="-1"' : ""}>${esc(name)}</button>`).join("")}</div>
+<div class="viewer-stage">${VIEW.map(([id, name, alt], n) => `<div class="viewer-panel${n === 0 ? " on" : ""}" role="tabpanel" id="vp-${id}" aria-label="${esc(name)}">${shot(id, alt)}</div>`).join("")}</div>
+<p class="viewer-note">${SHOWN} <a href="/screens/">All screens</a></p>
 </div>
-<div><div class="deck"><figure class="slide"><img class="shot-light" src="/screens/01-artist-grid-light.webp" alt="The Artist layout: files as cards, each saying in words what state it is in." width="1280" height="800"><img class="shot-dark" src="/screens/01-artist-grid-dark.webp" alt="The Artist layout: files as cards, each saying in words what state it is in." width="1280" height="800"><figcaption>Artist layout</figcaption></figure><figure class="slide"><img class="shot-light" src="/screens/12-get-latest-light.webp" alt="The Get latest dialog, listing new and updated files and any conflict before anything changes." width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/12-get-latest-dark.webp" alt="The Get latest dialog, listing new and updated files and any conflict before anything changes." width="1280" height="800" loading="lazy"><figcaption>Get latest, with a preview</figcaption></figure><figure class="slide"><img class="shot-light" src="/screens/22-revision-graph-light.webp" alt="The revision graph, with branches and merges drawn as shapes." width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/22-revision-graph-dark.webp" alt="The revision graph, with branches and merges drawn as shapes." width="1280" height="800" loading="lazy"><figcaption>Revision graph</figcaption></figure><figure class="slide"><img class="shot-light" src="/screens/23-3d-view-light.webp" alt="The read-only 3D view with the model filling the window." width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/23-3d-view-dark.webp" alt="The read-only 3D view with the model filling the window." width="1280" height="800" loading="lazy"><figcaption>3D view</figcaption></figure></div><div class="deck-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div></div></section>`,
-  body: `<section class="band"><div class="wrap">
-<div class="points">
-<div class="point">${ico("LayoutGrid")}<h3>Artist first</h3><p>Big thumbnails, the lock in plain words, and two buttons: Get latest and Submit.</p></div>
-<div class="point">${ico("Eye")}<h3>Preview before change</h3><p>Every Get latest, revert and unshelve shows what it will touch first.</p></div>
-<div class="point">${ico("Undo2")}<h3>Undo for 14 days</h3><p>Safety copies before anything lossy. Undo from the notification.</p></div>
-<div class="point">${ico("ShieldCheck")}<h3>Private</h3><p>Your files and server details stay on your network. No telemetry and no automatic update check.</p></div>
-</div></div></section>
-<section class="band tint edge"><div class="wrap"><h2 class="section">See it</h2><div class="see-more"><a href="/screens/"><img class="shot-light" src="/screens/03-full-list-light.webp" alt="The Full layout with folder tree, file list and details panel" width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/03-full-list-dark.webp" alt="The Full layout with folder tree, file list and details panel" width="1280" height="800" loading="lazy"><span>Full layout</span></a><a href="/screens/"><img class="shot-light" src="/screens/21-timelapse-light.webp" alt="Time-lapse showing who changed each line of a file" width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/21-timelapse-dark.webp" alt="Time-lapse showing who changed each line of a file" width="1280" height="800" loading="lazy"><span>Time-lapse</span></a><a href="/screens/"><img class="shot-light" src="/screens/17-doctor-light.webp" alt="The Doctor, with checks, saved data and a support bundle" width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/17-doctor-dark.webp" alt="The Doctor, with checks, saved data and a support bundle" width="1280" height="800" loading="lazy"><span>Doctor</span></a></div><p style="margin-top:24px"><a class="btn" href="/screens/">All screens</a> <a class="btn" href="/guide/">Read the guide</a></p></div></section>
-<section class="band edge"><div class="wrap">
-<h2 class="section">New in the beta</h2>
-<div class="points three">
-<div class="point">${ico("Box")}<h3>3D previews that stay safe</h3><p>Open glTF, FBX, OBJ, STL, PLY and USD models in a sandboxed viewer, with textures, animation, measuring and a Low, Mid and High quality that fits your computer.</p></div>
-<div class="point">${ico("Shuffle")}<h3>Compare two versions</h3><p>Lay an older version of a model over a newer one with the changes in heat colours, or slide a divider between them.</p></div>
-<div class="point">${ico("ExternalLink")}<h3>Open in your other programs</h3><p>Blender, Maya, Photoshop, Substance Painter and more, found on your computer. A read-only copy opens, so nothing saved there can change your file.</p></div>
-</div>
-<p style="margin-top:28px"><a class="btn" href="/features/">All features</a></p>
-</div></section>
-<section class="band edge"><div class="wrap"><div class="notice good">${ico("CircleCheck")}<p><strong>The beta is free and open.</strong> <a href="/download/">Download the installer</a> and start; no key is needed during the beta. Questions and bugs go to <a href="https://github.com/p4inz-code/ropework/issues" rel="noopener">the issue tracker</a>.</p></div></div></section>`,
+</div></section>`,
+  body: `<section class="band">${side("How it behaves", "", ledger([
+    { icon: "LayoutGrid", name: "Artists first", summary: "Big thumbnails, the lock in plain words, and two buttons: Get latest and Submit. Experts switch to the Full layout in the same window." },
+    { icon: "Eye", name: "It shows before it does", summary: "Every Get latest, revert and unshelve lists what it will touch first." },
+    { icon: "Undo2", name: "Undo for 14 days", summary: "Before anything that could lose work, it saves a copy. Undo is in the message that follows." },
+    { icon: "ShieldCheck", name: "It keeps to your network", summary: "Your files and server details stay with you. The app sends no telemetry and never checks for updates by itself." },
+  ]))}</section>
+${next ? `<section class="band tint edge">${side(`${next.name} is being tested`, `<p>It is not out yet. The <a href="/download/">download</a> is ${esc(releases[0].version)} until it is ready.</p><p><a class="btn" href="/features/#next">All of ${esc(next.name.toLowerCase())}</a></p>`, `<figure class="sfig">${shot("24-labels", "Labels: a list of labels, and the files and versions in the one that is chosen.")}<figcaption>Labels, one of the new screens. ${esc(next.name)} also adds jobs, a command log and work without the server.</figcaption></figure>`)}</section>` : ""}
+<section class="band edge">${side("Made for big assets", `<p><a class="btn" href="/features/">All features</a></p>`, ledger([
+    { icon: "Box", name: "3D models in the window", summary: "glTF, FBX, OBJ, STL, PLY and USD open in a sandboxed viewer, with textures, animation and measuring. Low, Mid and High quality fit it to your computer." },
+    { icon: "Shuffle", name: "Compare two versions", summary: "Lay an older version of a model over a newer one with the changes in heat colours, or slide a divider between them." },
+    { icon: "ExternalLink", name: "Open in your other programs", summary: "Blender, Maya, Photoshop, Substance Painter and more, found on your computer. A read-only copy opens, so nothing saved there can change your file." },
+  ]))}</section>
+<section class="band tint edge">${side("Try it", "", `<p class="big">The beta is free and open, and it needs no key.</p><div class="cta-row"><a class="btn primary" href="/download/">Download the free beta</a><a class="btn" href="/pricing/">Prices after the beta</a></div><p class="muted after">Questions and bugs go to <a href="https://github.com/p4inz-code/ropework/issues" rel="noopener">the issue tracker</a>.</p>`)}</section>`,
 });
 
 // ---------------------------------------------------------------- Features (W02)
-const status = JSON.parse(read("data/status.json"));
 if (status.asOf !== releases[0].version) throw new Error(`data/status.json says "${status.asOf}" but the newest release is ${releases[0].version}. Check every item against the release notes, then set asOf.`);
 const today = status.features.filter((f) => f.state !== "planned");
-const coming = status.features.filter((f) => f.state === "planned");
+const inNext = new Set((next?.items ?? []).map((x) => x.id).filter(Boolean));
+const coming = status.features.filter((f) => f.state === "planned" && !inNext.has(f.id));
 page("/features/", {
-  title: "Everything you do daily, made calm",
-  description: "What the beta does today, and what is coming.",
-  body: `<section class="band"><div class="wrap">
-<h2 class="section">In the beta today</h2>
-<div class="cards">${today.map((f) => `<div class="card">${ico(f.icon)}<h3>${esc(f.name)}</h3><p>${esc(f.summary)}</p>${f.left ? `<p class="muted"><strong>Still to come:</strong> ${esc(f.left)}</p>` : ""}</div>`).join("")}</div>
-</div></section>
-<section class="band tint edge"><div class="wrap">
-<h2 class="section">Coming</h2>
-<div class="cards">${coming.map((f) => `<div class="card">${ico(f.icon)}<h3>${esc(f.name)}</h3><p>${esc(f.summary)}</p><span class="soon">Not in the beta yet${f.when ? ` · ${esc(f.when)}` : ""}</span></div>`).join("")}</div>
-<p class="muted" style="margin-top:24px">This list is generated from one status file that is checked at every release (current to version ${esc(status.asOf)}). Every feature will be in every plan. See <a href="/releases/">Releases</a> for what each beta added.</p>
-</div></section>`,
+  title: "What Ropework does",
+  description: next ? `What you can download today, what ${next.name.toLowerCase()} adds, and what comes later.` : "What the beta does today, and what comes later.",
+  body: `<section class="band">${side("In the beta today", `<p>Version ${esc(status.asOf)}, the one you can <a href="/download/">download</a>.</p>`, ledger(today.map((f) => ({ ...f, extra: f.left ? `<p class="left"><strong>Still to come:</strong> ${esc(f.left)}</p>` : "" }))))}</section>
+${next ? `<section class="band tint edge">${side(`New in ${next.name.toLowerCase()}`, `<p>Built, and being tested now. It is not out yet.</p>`, ledger(next.items), "next")}</section>` : ""}
+<section class="band edge">${side("Later", `<p>Not in the beta yet. Every feature will be in every plan.</p>`, ledger(coming.map((f) => ({ ...f, extra: f.when ? `<p class="left">${esc(f.when)}</p>` : "" }))) + `<p class="muted after">This list comes from one status file that is checked at every release (current to version ${esc(status.asOf)}). <a href="/releases/">Releases</a> has what each beta added.</p>`)}</section>`,
 });
 
 // ---------------------------------------------------------------- Pricing (W03)
@@ -216,15 +226,16 @@ const plans = [
 ];
 page("/pricing/", {
   title: "One flat price per studio",
-  description: "Every plan has every feature, including previews, and the Review workspace once it ships (planned after 1.0). Plans differ only by seats and support.",
+  description: "Every plan has every feature, including previews, and the Review workspace once it ships (planned after the beta). Plans differ only by seats and support.",
   body: `<section class="band"><div class="wrap">
-<div class="notice info" style="margin:0 0 28px 0">${ico("Info")}<p><strong>The beta is free.</strong> These prices apply after the beta, when paid plans open. Nothing can be bought on this site yet; the buttons start a request.</p></div>
-<div class="plans">${plans.map(([n, p, s, d]) => `<div class="card plan"><h3>${n}</h3><div class="price"><b>${p}</b><span>${s}</span></div><p>${d}</p><a class="btn block" href="/request/?plan=${encodeURIComponent(n)}">Ask about this plan</a></div>`).join("")}</div>
+<div class="notice info" style="margin:0 0 28px 0">${ico("Info")}<p><strong>The beta is free.</strong> These prices apply after the beta, when paid plans open. Nothing can be bought on this site yet.</p></div>
+<ul class="plans">${plans.map(([n, p, s, d]) => `<li><h2>${n}</h2><div class="price"><b>${p}</b><span>${s}</span></div><p>${d}</p></li>`).join("")}</ul>
+<p class="after"><a class="btn" href="/contact/">Ask about a plan</a></p>
 <div class="notice good">${ico("CircleCheck")}<p><strong>Founding Studio promise.</strong> Studios that join in the first year keep their price for 36 months, while subscribed.</p></div>
 </div></section>
 <section class="band tint edge"><div class="wrap"><h2 class="section">Questions</h2><div class="faq">
 <div><h3>Is it per seat?</h3><p>No. One flat price per studio, by the number of people using it.</p></div>
-<div><h3>What does the beta cost?</h3><p>Nothing. Beta keys are free until 1.0.</p></div>
+<div><h3>What does the beta cost?</h3><p>Nothing, and it needs no key.</p></div>
 <div><h3>What is the Founding Studio promise?</h3><p>Studios that join in the first year keep their price for 36 months.</p></div>
 <div><h3>What if the licence check cannot reach you?</h3><p>After a grace period (14 days on paid plans, 10 on the free plan) the app becomes read-only. Nothing is deleted or hidden; one successful check restores everything. Beta keys never go read-only.</p></div>
 <div><h3>What about closed networks?</h3><p>Every paid plan can use an offline licence file at no extra charge. Ask us; it is valid for 90 days and then renewed.</p></div>
@@ -265,6 +276,7 @@ page("/download/", {
   title: "Download the beta",
   description: "The beta is free and open. Download an installer and start; every file has a checksum you can check.",
   body: `<section class="band"><div class="wrap">
+${next ? `<div class="notice info top">${ico("Info")}<p><strong>${esc(next.name)} is being tested.</strong> This page has ${esc(latest.version)} until it is ready. <a href="/features/#next">What it adds</a></p></div>` : ""}
 <div class="dl-tabs" role="tablist" aria-label="Platform">
 <button type="button" role="tab" id="tab-win" aria-selected="true" aria-controls="panel-win" data-tab="win">${ico("Monitor")} Windows 11</button>
 <button type="button" role="tab" id="tab-linux" aria-selected="false" aria-controls="panel-linux" data-tab="linux" tabindex="-1">${ico("Server")} Ubuntu 24.04</button>
@@ -272,15 +284,15 @@ page("/download/", {
 <div id="panel-win" role="tabpanel" aria-labelledby="tab-win" data-panel="win">
 ${
   latest
-    ? `<div class="dl-head"><h2>Latest</h2><span class="muted">${meta(latest)}</span> <a href="/releases/#v${esc(latest.version)}">What's new</a></div>
+    ? `<div class="dl-head"><h2>Latest</h2><span class="muted">${meta(latest)}</span> <a class="tap" href="/releases/#v${esc(latest.version)}">What's new</a></div>
 <div class="files">${latest.files.map((f) => fileRow(latest, f)).join("")}</div>`
     : `<p>No release is listed yet.</p>`
 }
 <div class="notice info">${ico("Info")}<p>You also need the free <code>p4</code> command-line client from Perforce. The first start can point you to it.</p></div>
-<div class="notice warn">${ico("TriangleAlert")}<p>The installers are not code-signed yet, so Windows may say "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>, after checking the checksum below.</p></div>
+<div class="notice warn">${ico("TriangleAlert")}<p>The installers are not code-signed yet, so Windows may say "Windows protected your PC". Choose <strong>More info</strong>, then <strong>Run anyway</strong>, after you have checked the file as shown below.</p></div>
 <h2 class="section" style="margin-top:36px;font-size:20px">Check your download</h2>
 <p>In PowerShell, in the folder you saved it to:</p>
-<pre class="code"><code>Get-FileHash "Ropework Setup ${esc(latest?.version ?? "x.y.z")}.exe" -Algorithm SHA256</code></pre>
+<pre class="code" tabindex="0"><code>Get-FileHash "${esc(latest?.files[0].name ?? "file")}" -Algorithm SHA256</code></pre>
 <p>The result must match the SHA-256 shown above.</p>
 <h2 class="section" style="margin-top:36px;font-size:20px">After installing</h2>
 <p>The app works without a key during the beta. Questions and bugs go to <a href="https://github.com/p4inz-code/ropework/issues" rel="noopener">the issue tracker</a>.</p>
@@ -318,7 +330,8 @@ page("/privacy/", {
   body: `<section class="band"><div class="wrap">
 <div class="lists">
 <div class="card"><h3>Leaves your computer</h3>
-<p>In the beta, the app sends nothing anywhere: no telemetry, no automatic update check and no licence call. It only talks to the Perforce servers you configure.</p>
+<p>In the beta, the app sends nothing anywhere: no telemetry, no automatic update check and no licence call. It only talks to the Perforce servers you configure.</p>${next ? `
+<p>${esc(next.name)} adds a Check for updates button. When you press it, the app asks this website for the newest version number and sends nothing about you.</p>` : ""}
 <p>This website has no forms. If you open an issue on GitHub, GitHub receives what you write and your GitHub account name, under GitHub's own privacy terms. Downloads are served by GitHub too, so GitHub sees the download request. The site itself sets no cookies and has no analytics, outside scripts or outside fonts. It keeps one thing in your browser's storage, your choice of light, dark or system theme, and that never leaves your browser.</p>
 <p>Later, when licence checks go live: the licence id, the app version, a one-way device hash and a seat count, every few days. We will say so here first.</p></div>
 <div class="card"><h3>Never leaves your computer</h3>
@@ -330,7 +343,7 @@ page("/privacy/", {
 <li>Passwords are never stored. They are passed once to the free <code>p4</code> client and wiped from memory; the server's login ticket is kept by <code>p4</code> in its own file.</li>
 <li>3D models open in a separate, sandboxed viewer that cannot reach the app, your files or the network.</li>
 <li>Other programs are started only from a fixed list, with a read-only copy of the file and a time limit.</li>
-<li>Every download has a SHA-256 checksum on the <a href="/download/">download page</a>. The installers are not code-signed yet; signed installers come with the first public release.</li>
+<li>Every download has a SHA-256 checksum on the <a href="/download/">download page</a>. The installers have no Windows code signature yet, so Windows asks before it runs them.</li>
 <li>Safety copies of files, kept 14 days, are encrypted with a key held by your operating system.</li>
 </ul></div>
 </div></section>`,
@@ -404,7 +417,7 @@ const kind = { new: "New", fixed: "Fixed", known: "Known issue" };
 page("/releases/", {
   title: "Releases",
   description: "Numbered beta releases. Each one lists what is new, what was fixed and what is still known.",
-  body: `<section class="band"><div class="wrap rel">${releases
+  body: `<section class="band"><div class="wrap rel">${next ? `<article id="next"><h2>${esc(next.version)}</h2><span class="pill edge">being tested</span><p class="soon-line">Not out yet, so there is no download and no date. <a href="/features/#next">See what it adds</a>.</p></article>` : ""}${releases
     .map(
       (r) => `<article id="v${esc(r.version)}"><h2>${esc(r.version)}</h2><span class="pill ${esc(r.channel)}">${esc(r.channel)}</span><time datetime="${esc(r.date)}">${date(r.date)}</time><ul>${r.items.map((i) => `<li><b>${kind[i.kind] ?? i.kind}:</b> ${esc(i.text)}</li>`).join("")}</ul></article>`,
     )
@@ -415,7 +428,7 @@ page("/releases/", {
 page("/known-issues/", {
   title: "Known issues",
   description: `What does not work yet, and what is planned. Current to version ${status.asOf}.`,
-  body: `<section class="band"><div class="wrap"><table class="table"><thead><tr><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Planned</th></tr></thead><tbody>${[...known.issues, ...status.features.filter((f) => f.state === "planned").map((f) => ({ text: `${f.name}: not in the beta yet. ${f.summary}`, status: "Planned", planned: f.when ?? "Not scheduled" })), ...status.features.filter((f) => f.state === "partial").map((f) => ({ text: `${f.name}: partly built. Still to come: ${f.left}`, status: "Partial", planned: "A later release" }))]
+  body: `<section class="band"><div class="wrap"><table class="table"><thead><tr><th scope="col">Issue</th><th scope="col">Status</th><th scope="col">Planned</th></tr></thead><tbody>${[...known.issues, ...status.features.filter((f) => f.state === "planned").map((f) => ({ text: `${f.name}: not in the beta yet. ${f.summary}`, status: "Planned", planned: f.when ?? "Not scheduled" })), ...status.features.filter((f) => f.state === "partial").map((f) => ({ text: `${f.name}: partly built. Still to come: ${f.left}`, status: "Partial", planned: f.when ?? "A later release" }))]
     .map((i) => `<tr><td>${esc(i.text)}</td><td><span class="status-pill">${esc(i.status)}</span></td><td>${esc(i.planned)}</td></tr>`)
     .join("")}</tbody></table></div></section>`,
 });
@@ -434,19 +447,35 @@ page("/contact/", {
 // ---------------------------------------------------------------- Beta terms
 page("/terms/", {
   title: "Beta terms",
-  description: "The terms for the private beta. These are a draft for the beta and are replaced after review.",
+  description: "The terms for the beta. They are a draft and are replaced after review.",
   body: `<section class="band"><div class="wrap"><div class="notice warn" style="margin:0 0 28px">${ico("TriangleAlert")}<p><strong>Draft for the beta.</strong> These terms are replaced by reviewed text before the first public release.</p></div><div class="prose">${md(read("data/beta-notice.md").replace(/^# .*\n/, ""))}</div></div></section>`,
 });
 
 
 // ---------------------------------------------------------------- Screens
-const SHOTS = [["01-artist-grid", "Artist layout", "Files as cards. Each card says in words what state the file is in, and the two buttons an artist needs sit in the toolbar."], ["03-full-list", "Full layout", "The folder tree, a file list and a panel for the selected file. One switch moves between Artist and Full."], ["12-get-latest", "Get latest", "A preview shows the new and updated files, their size, and any file that will need a resolve, before anything changes."], ["04-streams", "Streams", "Each stream type is explained in a line. Double-click a stream to switch to it."], ["06-submitted", "History", "The newest submitted changes first, with a filter. Choose a change to see what it did."], ["21-timelapse", "Time-lapse", "Who changed each line of a file, and when, with a slider to step through its revisions."], ["22-revision-graph", "Revision graph", "Branches and merges drawn as a graph, with a list view and a legend. Every node has its own shape."], ["23-3d-view", "3D view", "A read-only workspace. The model fills the window and the statistics sit on the right. Turn it with the left mouse button."], ["17-doctor", "Doctor", "Checks that the app can work on this computer, the saved data you can clear, and a support bundle you can copy."], ["09-offline", "Offline", "When the server is out of reach, a calm band says so and the folders you looked at stay readable from the saved copy."], ["08-welcome-first-run", "First start", "Ropework looks for the free p4 command-line client, then asks for your server and user."]];
+const SHOTS = [
+  ["01-artist-grid", "Artist layout", "Files as cards. Each card says in words what state the file is in, and the two buttons an artist needs sit in the toolbar."],
+  ["03-full-list", "Full layout", "The folder tree, a file list and a panel for the selected file. One switch moves between Artist and Full."],
+  ["12-get-latest", "Get latest", "A preview shows the new and updated files, their size, and any file that will need a resolve, before anything changes."],
+  ["05-pending", "Pending", "Your open work, grouped into changes. A change that cannot be submitted says what stands in the way."],
+  ["04-streams", "Streams", "Each stream type is explained in a line. Double-click a stream to switch to it."],
+  ["06-submitted", "History", "The newest submitted changes first, with a filter. Choose a change to see what it did."],
+  ["24-labels", "Labels", "The labels on your server, and the files and versions in the one you choose.", true],
+  ["25-jobs", "Jobs", "Bugs and tasks with your studio's own fields, linked to the changes that fix them.", true],
+  ["21-timelapse", "Time-lapse", "Who changed each line of a file, and when, with a slider to step through its revisions."],
+  ["22-revision-graph", "Revision graph", "Branches and merges drawn as a graph, with a list view and a legend. Every node has its own shape."],
+  ["23-3d-view", "3D view", "A read-only workspace. The model fills the window and the statistics sit on the right. Turn it with the left mouse button."],
+  ["26-command-log", "Command log", "Every command sent to the server, how it ended and how long it took. Passwords and tickets are never written to it.", true],
+  ["17-doctor", "Doctor", "Checks that the app can work on this computer, the saved data you can clear, and a support bundle you can copy."],
+  ["09-offline", "Offline", "When the server is out of reach, a calm band says so and the folders you looked at stay readable from the saved copy."],
+  ["08-welcome-first-run", "First start", "Ropework looks for the free p4 command-line client, then asks for your server and user."],
+];
 page("/screens/", {
   title: "Screens",
-  description: "Real screens of Ropework in light and dark, taken from the app with sample studio data.",
+  description: "Real screens of Ropework in light and dark.",
   body: `<section class="band"><div class="wrap">
-<p class="muted" style="max-width:62ch;font-size:18px">These are pictures of the app itself, in the theme you have chosen for this site. The files, people and servers are sample data for a made-up studio, not a real depot.</p>
-<div class="sgrid">${SHOTS.map(([id, name, text]) => `<figure class="sfig"><img class="shot-light" src="/screens/${id}-light.webp" alt="${esc(name)}: ${esc(text)}" width="1280" height="800" loading="lazy"><img class="shot-dark" src="/screens/${id}-dark.webp" alt="${esc(name)}: ${esc(text)}" width="1280" height="800" loading="lazy"><figcaption><strong>${esc(name)}</strong> ${esc(text)}</figcaption></figure>`).join("")}</div>
+<p class="muted" style="max-width:62ch;font-size:18px">These are pictures of the app itself, in the theme you chose for this site. ${SHOWN}</p>
+<div class="sgrid">${SHOTS.map(([id, name, text, fresh]) => `<figure class="sfig">${shot(id, `${name}: ${text}`)}<figcaption><strong>${esc(name)}</strong>${fresh && next ? ` <span class="pill edge">new in ${esc(next.name.toLowerCase())}</span>` : ""}<span class="words">${esc(text)}</span></figcaption></figure>`).join("")}</div>
 <p style="margin-top:32px"><a class="btn primary" href="/download/">${ico("Download")} Download the beta</a></p>
 </div></section>`,
 });
@@ -484,7 +513,7 @@ page("/notices/", {
   title: "Third-party notices",
   description: "The open-source software and fonts Ropework uses, and their licences.",
   body: `<section class="band"><div class="wrap prose">
-<p>Ropework is built on open-source software. The main parts are listed here. The full licence texts ship inside the app, and the software bill of materials with every package version is attached to each release.</p>
+<p>Ropework is built on open-source software. The main parts are listed here. From beta 1.0.0, the licence text of every part is in the app, under Help, About.</p>
 <table class="table"><thead><tr><th scope="col">Part</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead><tbody>
 <tr><td>Electron</td><td>The desktop shell</td><td>MIT</td></tr>
 <tr><td>React</td><td>The interface</td><td>MIT</td></tr>
@@ -493,8 +522,8 @@ page("/notices/", {
 <tr><td>three.js</td><td>The 3D view</td><td>MIT</td></tr>
 <tr><td>PDF.js</td><td>The PDF view</td><td>Apache 2.0</td></tr>
 <tr><td>fflate</td><td>Reading Office files</td><td>MIT</td></tr>
-<tr><td>Atkinson Hyperlegible Next</td><td>Body text on this website</td><td>SIL Open Font Licence 1.1</td></tr>
-<tr><td>Familjen Grotesk</td><td>Headings on this website</td><td>SIL Open Font Licence 1.1</td></tr>
+<tr><td>Atkinson Hyperlegible Next</td><td>Text on this website, and in the app from beta 1.0.0</td><td>SIL Open Font Licence 1.1</td></tr>
+<tr><td>Familjen Grotesk</td><td>Headings on this website, and in the app from beta 1.0.0</td><td>SIL Open Font Licence 1.1</td></tr>
 <tr><td>Atkinson Hyperlegible Mono</td><td>Code on this website</td><td>SIL Open Font Licence 1.1</td></tr>
 <tr><td>Inter and JetBrains Mono</td><td>Inside the Ropework app</td><td>SIL Open Font Licence 1.1</td></tr>
 <tr><td>Rust crates (tokio, serde, rusqlite and others)</td><td>The core that talks to Perforce</td><td>MIT or Apache 2.0, checked on every build</td></tr>

@@ -19,7 +19,7 @@ A calm desktop client for Perforce Helix Core, for studios: artists first, exper
 | `releases/` | checksums and notes of each published version |
 
 ## Private by design
-Ropework sends no telemetry. Your files and server details never leave your network; the app contacts the licence service only to confirm a licence. Read [Privacy and security](https://p4inz-code.github.io/ropework/privacy/).
+Ropework sends no telemetry. Your files and server details never leave your network, and the beta needs no licence key. Read [Privacy and security](https://p4inz-code.github.io/ropework/privacy/).
 
 Ropework is an independent product and is not affiliated with Perforce Software.
 
