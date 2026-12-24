@@ -31,6 +31,11 @@
       "planned": "Fixed in beta 1.0.0"
     },
     {
+      "text": "In version 0.27.0, the 3D view says that a file may be too large or damaged when downloading or converting it takes longer than 90 seconds. It is still working: wait, and the model appears.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
       "text": "USD models are shown but their animation is not played.",
       "status": "Open",
       "planned": "A later release"
