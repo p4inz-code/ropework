@@ -11,6 +11,11 @@
       "planned": "Fixed in beta 1.0.0"
     },
     {
+      "text": "In version 0.27.0, a folder that holds only other folders shows \"Could not load this folder\", so the files below it cannot be reached. On a server laid out that way, use P4V next to it until 1.0.0 is out.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
       "text": "USD models are shown but their animation is not played.",
       "status": "Open",
       "planned": "A later release"
