@@ -11,6 +11,16 @@
       "planned": "Fixed in beta 1.0.0"
     },
     {
+      "text": "In version 0.27.0, Undo after a revert brings your changes back but does not check the file out again, so the next submit leaves it out. Check the file out yourself after Undo.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
+      "text": "In version 0.27.0, Get latest can say that everything is the newest while a file you have checked out is behind the server. Look at Your copy and Latest in the panel on the right. Get latest on the whole folder brings the file in when something else there is new too.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
       "text": "In version 0.27.0, a folder that holds only other folders shows \"Could not load this folder\", so the files below it cannot be reached. On a server laid out that way, use P4V next to it until 1.0.0 is out.",
       "status": "Open",
       "planned": "Fixed in beta 1.0.0"
@@ -32,6 +42,11 @@
     },
     {
       "text": "In version 0.27.0, the 3D view says that a file may be too large or damaged when downloading or converting it takes longer than 90 seconds. It is still working: wait, and the model appears.",
+      "status": "Open",
+      "planned": "Fixed in beta 1.0.0"
+    },
+    {
+      "text": "In version 0.27.0, with zoom in Settings above 1.2, some windows inside the app are larger than the app and their buttons cannot be reached. Use 1.2 or less, or press Escape to close such a window.",
       "status": "Open",
       "planned": "Fixed in beta 1.0.0"
     },
