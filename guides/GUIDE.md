@@ -8,7 +8,7 @@ It covers version 0.27.0, which you can download, and beta 1.0.0, which is being
 
 Ropework is a desktop app for working with a Perforce Helix Core server, the kind many game and VFX studios keep their files on. It does the things P4V does: get the newest files, check files out, submit your work, look at history, resolve clashes. It tries to do them in plain words, and to tell you why something is blocked instead of just greying it out.
 
-It has two layouts in one window. Artist is the simple one: big thumbnails and two buttons. Full adds the folder tree, a details panel and the command log, for people who want every detail. You can switch at any time.
+It has two layouts in one window. Artist is the simple one: folders on the left, big thumbnails, and two main buttons. Full adds your open work, history, streams, workspaces and the command log, for people who want every detail. You can switch at any time.
 
 Ropework does not replace your server. It talks to the same server and the same workspaces you already use, so you can run it next to P4V while you decide.
 
@@ -48,7 +48,7 @@ After that you land in the main window. If you get lost, Help, Take the 5-minute
 
 ## Finding your way around
 
-The narrow bar on the left is the rail. It has Depot, Pending, History, Streams and Spaces, and Settings at the bottom. Depot is the files. Pending is the work you have open. History is what other people submitted. Streams are the branches of your project. Spaces are your workspaces.
+In the Full layout, the narrow bar on the left is the rail. It has Depot, Pending, History, Streams and Spaces, and Settings at the bottom. Depot is the files. Pending is the work you have open. History is what other people submitted. Streams are the branches of your project. Spaces are your workspaces. In the Artist layout you find the same places in the View menu, and choosing one switches to Full.
 
 At the top, the Find box looks for a file, a change or a command. Press Ctrl+Shift+P to open it from anywhere. Every action in Ropework is in that list, so if you cannot find a button, type its name.
 
@@ -237,7 +237,7 @@ Use Undo in the notice that appeared, or File, Safety copies. Copies are kept fo
 
 ### What is the difference between Artist and Full?
 
-Artist shows big thumbnails and the two buttons most people need. Full adds the folder tree, the details panel and the command log. They show the same files from the same server. Switch with the Layout control.
+Artist shows folders, big thumbnails and the two buttons most people need. Full adds the rail with your open work, history, streams and workspaces, and the command log. They show the same files from the same server. Switch with the Layout control.
 
 ### Can I use it with Unreal, Unity, Blender or Maya projects?
 

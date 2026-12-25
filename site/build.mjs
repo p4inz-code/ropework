@@ -120,6 +120,13 @@ function shell({ path, title, description, body, hero, ld }) {
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="${esc(description ?? site.tagline)}">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(site.name)}">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(description ?? site.tagline)}">
+<meta property="og:image" content="${site.origin}/brand/social-preview.png">
+<meta property="og:image:alt" content="Ropework, a calm desktop client for Perforce Helix Core, with a picture of the app">
+<meta name="twitter:card" content="summary_large_image">
 <title>${esc(full)}</title>
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Summary for AI agents">
@@ -469,7 +476,9 @@ const SHOTS = [
   ["26-command-log", "Command log", "Every command sent to the server, how it ended and how long it took. Passwords and tickets are never written to it.", true],
   ["17-doctor", "Doctor", "Checks that the app can work on this computer, the saved data you can clear, and a support bundle you can copy."],
   ["09-offline", "Offline", "When the server is out of reach, a calm band says so and the folders you looked at stay readable from the saved copy."],
-  ["08-welcome-first-run", "First start", "Ropework looks for the free p4 command-line client, then asks for your server and user."],
+  ["08-welcome-first-run", "First start", "One page says what Ropework is for. Four short steps follow.", true],
+  ["08-workspace-step", "Choose a workspace", "Pick the folder on your computer that the files go to, make a new one, or look around without one.", true],
+  ["02-get-started", "Get started", "The list ticks each step when you have really done it, from the first folder to the first submit.", true],
 ];
 page("/screens/", {
   title: "Screens",

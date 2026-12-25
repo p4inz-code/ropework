@@ -200,7 +200,7 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
     }
   };
   for (const d of ["guides", "legal", "releases", ".github", "site/data", "site/dist", "site/src"]) walk(join(root, d));
-  for (const f of ["README.md", "SECURITY.md", "SUPPORT.md", "CONTRIBUTING.md", "CHANGELOG.md", "site/README.md", "site/site.json", "site/build.mjs"]) look(join(root, f));
+  for (const f of ["README.md", "SECURITY.md", "SUPPORT.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md", "site/README.md", "site/site.json", "site/build.mjs"]) look(join(root, f));
   if (wrong.length) {
     console.log(wrong.join("\n"));
     process.exit(1);
