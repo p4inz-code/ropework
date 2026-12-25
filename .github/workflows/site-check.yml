@@ -26,4 +26,4 @@ jobs:
       - run: node build.mjs
       - run: node check.mjs
       - name: The published copy is the one this source makes
-        run: diff -r --exclude=SKILLS_TOP5.md dist ../docs
+        run: diff -r dist ../docs

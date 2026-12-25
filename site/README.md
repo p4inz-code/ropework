@@ -5,6 +5,7 @@ The public site for Ropework, at https://p4inz-code.github.io/ropework/. Plain s
 ```
 node build.mjs     # builds dist/
 node check.mjs     # checks dist/ and the public texts: links, headings, no outside addresses, no system controls, no stale names
+node check-live.mjs    # opens the live website and its downloads
 ```
 
 ## Where things come from
@@ -16,4 +17,4 @@ node check.mjs     # checks dist/ and the public texts: links, headings, no outs
 - `site.json` holds the name, tagline, footer and legal lines. A rename is one edit here (and the logos in `src/brand`).
 
 ## Publishing
-GitHub Pages serves the `docs/` folder of `main`. Build with `SITE_BASE=/ropework node build.mjs`, run `node check.mjs`, copy `dist/` over `docs/` and push. The `site-check` workflow builds it again on every push and fails if `docs/` is not what the source makes.
+GitHub Pages serves the `docs/` folder of `main`. Build with `SITE_BASE=/ropework node build.mjs`, run `node check.mjs`, copy `dist/` over `docs/` and push. The `site-check` workflow builds it again on every push and fails if `docs/` is not what the source makes. After a push, `node check-live.mjs` opens every page, link and download on the live site; the `weekly-check` workflow does the same every Monday.
