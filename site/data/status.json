@@ -133,7 +133,7 @@
       "icon": "Server",
       "name": "A connection without p4",
       "state": "planned",
-      "summary": "Ropework runs the free p4 command-line client. Beta 1.0.0 also has a client of our own, switched off until you choose it in Settings. Some commands still need p4.",
+      "summary": "Version 0.27.0 runs the free p4 command-line client. Beta 1.0.0 talks to the server itself.",
       "when": "Beta 1.0.0, off by default"
     },
     {
@@ -173,8 +173,8 @@
       {
         "id": "own-client",
         "icon": "Server",
-        "name": "A connection without p4",
-        "summary": "For a computer without the p4 command-line client. It is off until you choose it in Settings, under Connection. Studio sign-in pages and some commands still need p4."
+        "name": "No p4 needed",
+        "summary": "Ropework talks to your server itself, so there is nothing else to install. You can still choose p4 in Settings. Studio sign-in pages need it, and so does finding files changed outside the app on servers with rules for file types."
       },
       {
         "icon": "Building2",

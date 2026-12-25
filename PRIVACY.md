@@ -4,7 +4,7 @@ This notice covers the Ropework desktop app and the Ropework website. It is a dr
 
 ## The app
 
-Ropework sends no telemetry and has no analytics. It talks to the Perforce server you choose and to nothing else, with one exception described below. It does that through the `p4` command-line client on your computer. Beta 1.0.0 also has a connection of its own, which is off until you choose it in Settings and talks to the same server.
+Ropework sends no telemetry and has no analytics. It talks to the Perforce server you choose and to nothing else, with one exception described below. It does that through the `p4` command-line client on your computer. Beta 1.0.0 has its own connection to the same server, and uses `p4` only if you choose it in Settings.
 
 What goes to your Perforce server is what any Perforce client sends: your user name, your password when you sign in, the names and contents of files you submit or shelve, descriptions, and the commands you run. If that server is outside your network, this information leaves your network too.
 

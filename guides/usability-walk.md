@@ -4,7 +4,7 @@ For each task: do it as someone who has never seen the app, with no help. Note t
 
 | # | Task | Done when | Where a new person is most likely to stall |
 | --- | --- | --- | --- |
-| 1 | Connect to a server | the main window shows files, the status bar says Connected | step 1 asks for the `p4` client; if it is missing, the page says where to get it (no clickable link in the app) |
+| 1 | Connect to a server | the main window shows files, the status bar says Connected | step 1 is ready at once (nothing to install); the first thing to do is type the server address and user name |
 | 2 | Find a file | the file is selected and its state and lock are readable | the Find box is called "Find a file or command"; Ctrl+Shift+P |
 | 3 | Read a file's state and lock | state in words and an icon; lock owner named in the right panel | the lock is only in the right panel; a long name on a card is cut short; point at it to read it in full |
 | 4 | Get latest with the preview | see counts, conflicts and size before anything changes, then confirm | the button is blocked until a folder is chosen; the reason is shown |

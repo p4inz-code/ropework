@@ -10,8 +10,8 @@ For anyone testing Ropework by hand. This list is what a person has to judge: wh
 - [ ] You have a few files of each kind: text, images, a 3D model (glb, fbx), a PDF, a Word and an Excel file.
 
 ## 1. First five minutes (do this with someone who has not seen it)
-- [ ] First start: is it clear what Ropework needs (the `p4` client) and how to get it?
-- [ ] The first page: does it say what the app is for? Then the four steps: `p4`, server, workspace, look. Is every word understandable? Any step you did not expect?
+- [ ] First start: is it clear that nothing else has to be installed, only a server address and a user name?
+- [ ] The first page: does it say what the app is for? Then the four steps: connection (ready at once), server, workspace, look. Is every word understandable? Any step you did not expect?
 - [ ] Workspace step: pick one from the list. Another time, make a new one. Another time, choose Look around without one: the band at the top must offer it again.
 - [ ] Folders: open every level down to the files, also folders that hold only folders. Nothing may say it could not be read.
 - [ ] The get-started list: does each step tick when you have done it, and not before? Can you put it away and get it back from Help, Get started?
@@ -62,7 +62,7 @@ For anyone testing Ropework by hand. This list is what a person has to judge: wh
 - [ ] Command log (the tab beside Files): filter Failed, copy a command and run it in a terminal, save the log. There is no password in it.
 - [ ] From the command log, press each place on the left rail: it always shows that place.
 - [ ] Studio profile editor (palette, Make a studio profile): lock a setting with a reason, add a description rule, use it on this computer, see the lock and the rule work, remove it.
-- [ ] Settings, Connection: the choice for our own connection is there and is **off**. Try it only on a test server, also signing in with a password.
+- [ ] Settings, Connection: Ropework's own connection is chosen. Do a day's work with it, also signing in with a password. Then choose the `p4` program and back: does everything still answer?
 - [ ] Paste a server address with a full stop or quotes around it: it connects all the same.
 - [ ] About, open-source licences: the list opens and a text can be read.
 - [ ] About, Check for updates: it says there is no newer version, or that it could not reach the page. Nothing happens by itself.

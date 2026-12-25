@@ -504,7 +504,7 @@ page("/support/", {
 <h3>Windows says it protected my PC.</h3>
 <p>The installers are not code-signed yet. Check the checksum on the <a href="/download/">download page</a>, then choose More info and Run anyway.</p>
 <h3>Ropework cannot find p4.</h3>
-<p>Ropework uses the free p4 command-line client from Perforce and does not bundle it. The first start tells you where it looked and lets you type the path.${next ? ` ${esc(next.name)} can also connect without p4.` : ""}</p>
+<p>Ropework uses the free p4 command-line client from Perforce and does not bundle it. The first start tells you where it looked and lets you type the path.${next ? ` ${esc(next.name)} connects by itself and does not need p4.` : ""}</p>
 <h3>Do I need a licence key?</h3>
 <p>No. The beta is free and never blocks anything. A key is only recorded on your computer.</p>
 <h3>I reverted something by mistake.</h3>

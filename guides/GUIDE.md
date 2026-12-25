@@ -17,7 +17,7 @@ Ropework does not replace your server. It talks to the same server and the same 
 You need three things.
 
 - Windows 11, 64-bit. A Linux build is planned but is not part of the beta.
-- The free Perforce command-line client, `p4`. Ropework does not ship it. If it is missing, the first screen says where to get it. New in beta 1.0.0: you can also choose Ropework's own connection there and start without `p4`.
+- The free Perforce command-line client, `p4`. Ropework does not ship it. If it is missing, the first screen says where to get it. New in beta 1.0.0: Ropework connects by itself, and you do not need `p4`.
 - A Perforce server you are allowed to use, either your studio's or a test one.
 
 If you only want to look around, ask your studio admin for a test server, or set up a small local one. Please do not point a beta at a server you cannot afford to be careful on.
@@ -249,7 +249,7 @@ A band says so. You can read the folders you opened before, from the saved copy,
 
 ### Can Ropework work without p4?
 
-Version 0.27.0 cannot. It runs the free `p4` command-line client for every server command. Beta 1.0.0 also has a connection of its own. It is off until you choose it in Settings, under Connection, or on the first screen when `p4` is missing. Studio sign-in pages and some commands still need `p4`. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
+Version 0.27.0 cannot. It runs the free `p4` command-line client for every server command. Beta 1.0.0, which is being tested now, can: it talks to the server itself. Two things still need `p4` there: signing in through a studio's sign-in page, and finding files changed outside the app on servers with rules for file types. The [known issues page](https://p4inz-code.github.io/ropework/known-issues/) shows its current state.
 
 ### Does it work on Linux or Mac?
 
