@@ -102,7 +102,7 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
 {
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const stale = [];
-  const mdFiles = ["README.md", "SUPPORT.md", "CONTRIBUTING.md", "legal/PRIVACY.md", "legal/TERMS.md"];
+  const mdFiles = ["README.md", "SUPPORT.md", "CONTRIBUTING.md", "PRIVACY.md", "TERMS.md", "LICENSE.md", "THIRD_PARTY_NOTICES.md"];
   for (const n of readdirSync(join(root, "guides"))) if (n.endsWith(".md")) mdFiles.push("guides/" + n);
   for (const f of mdFiles) {
     if (!existsSync(join(root, f))) continue;
@@ -199,8 +199,8 @@ console.log(`ok: ${pages.length} pages, ${Math.round(cssjs / 1024)} KB of CSS an
       else if (/\.(html|js|json|txt|md|yml)$/.test(n)) look(p);
     }
   };
-  for (const d of ["guides", "legal", "releases", ".github", "site/data", "site/dist", "site/src"]) walk(join(root, d));
-  for (const f of ["README.md", "SECURITY.md", "SUPPORT.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md", "site/README.md", "site/site.json", "site/build.mjs"]) look(join(root, f));
+  for (const d of ["guides", "releases", ".github", "site/data", "site/dist", "site/src"]) walk(join(root, d));
+  for (const f of ["README.md", "SECURITY.md", "SUPPORT.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "CHANGELOG.md", "PRIVACY.md", "TERMS.md", "LICENSE.md", "THIRD_PARTY_NOTICES.md", "site/README.md", "site/site.json", "site/build.mjs"]) look(join(root, f));
   if (wrong.length) {
     console.log(wrong.join("\n"));
     process.exit(1);

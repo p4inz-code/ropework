@@ -343,7 +343,7 @@ page("/privacy/", {
 <p>Your server list, workspace list, theme and other settings.</p>
 <p>The saved copy of folder lists, the safety copies of your files, a record of actions such as submit and delete, and the command log. Passwords and tickets are never written to them.</p>
 <p>The text from Send feedback, until you decide to paste it somewhere. It has no file names, server addresses or passwords.</p>
-<p>The full text is the <a href="https://github.com/p4inz-code/ropework/blob/main/legal/PRIVACY.md" rel="noopener">privacy notice</a>.</p></div>
+<p>The full text is the <a href="https://github.com/p4inz-code/ropework/blob/main/PRIVACY.md" rel="noopener">privacy notice</a>.</p></div>
 </div>
 <div class="prose" style="margin-top:36px"><h2>Security</h2>
 <ul>
@@ -367,7 +367,7 @@ page("/docs/", {
 <li><a href="/known-issues/">Known issues<span>What is not working yet and when it is planned.</span></a></li>
 </ul></div></section>`,
 });
-const legal = (f) => readFileSync(join(root, "..", "legal", f), "utf8").replace(/\r\n/g, "\n").replace(/\]\(https:\/\/p4inz-code\.github\.io\/ropework\//g, "](/");
+const legal = (f) => readFileSync(join(root, "..", f), "utf8").replace(/\r\n/g, "\n").replace(/\]\(https:\/\/p4inz-code\.github\.io\/ropework\//g, "](/");
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const GUIDE_SRC = readFileSync(join(root, "..", "guides", "GUIDE.md"), "utf8")
   .replace(/\]\(\.\.\/([A-Z]+\.md)\)/g, "](https://github.com/p4inz-code/ropework/blob/main/$1)")

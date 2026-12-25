@@ -1,7 +1,10 @@
-<p align="center"><img src="site/src/brand/favicon.svg" alt="" width="72" height="72"></p>
-<h1 align="center">Ropework</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/logo-dark.svg"><img src="assets/readme/logo-light.svg" alt="Ropework" height="66"></picture></h1>
 <p align="center"><b>A calm desktop client for Perforce Helix Core.</b><br>For studios: artists first, experts in the same window.</p>
-<p align="center"><a href="https://github.com/p4inz-code/ropework/releases"><b>Download the free beta</b></a> · <a href="guides/GUIDE.md">Guide</a> · <a href="https://p4inz-code.github.io/ropework/">Website</a> · <a href="https://p4inz-code.github.io/ropework/known-issues/">Known issues</a></p>
+<p align="center">
+  <a href="https://github.com/p4inz-code/ropework/releases"><img src="assets/readme/download.svg" alt="Download the free beta" height="48"></a>
+  <a href="guides/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/guide-dark.svg"><img src="assets/readme/guide-light.svg" alt="Read the guide" height="48"></picture></a>
+  <a href="https://p4inz-code.github.io/ropework/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/website-dark.svg"><img src="assets/readme/website-light.svg" alt="Visit the website" height="48"></picture></a>
+</p>
 <p align="center">Windows 11. No sign-up, no key and no telemetry.</p>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="site/src/screens/01-artist-grid-dark.webp"><img src="site/src/screens/01-artist-grid-light.webp" alt="The Artist layout of Ropework: folders on the left, files as cards that say in words what state they are in, and the selected file on the right." width="100%"></picture>
@@ -45,24 +48,24 @@ More are on the [screens page](https://p4inz-code.github.io/ropework/screens/).
 
 Want to improve the guide or the website? [CONTRIBUTING.md](CONTRIBUTING.md) says how, and the [code of conduct](CODE_OF_CONDUCT.md) applies to everybody here.
 
-## What is in this repository
+## Documents
 
-The app's source code is private. This repository has everything else.
-
-| Folder | What |
+| To | Read |
 | --- | --- |
-| [`guides/`](guides/) | the user guide, the studio profile format, and lists for testers |
-| [`CHANGELOG.md`](CHANGELOG.md) | what each version changed |
-| `releases/` | checksums and notes of each published version |
-| `legal/` | terms, privacy and third-party notices |
-| `site/` | the website's source |
-| `docs/` | the website as published |
+| learn the app | [User guide](guides/GUIDE.md) and the [other guides](guides/) |
+| see what changed | [Changelog](CHANGELOG.md) and [releases](https://github.com/p4inz-code/ropework/releases) |
+| see what is wrong today and what comes next | [Known issues](https://p4inz-code.github.io/ropework/known-issues/) and the [roadmap](https://p4inz-code.github.io/ropework/roadmap.html) |
+| move from P4V | [Migrate from P4V](https://p4inz-code.github.io/ropework/migrate/) |
+| get help or report a problem | [Support](SUPPORT.md) and [security](SECURITY.md) |
+| know what happens to your data | [Privacy notice](PRIVACY.md) |
+| know what you may do with it | [Licence](LICENSE.md), [beta terms](TERMS.md) and [third-party notices](THIRD_PARTY_NOTICES.md) |
+| help | [Contributing](CONTRIBUTING.md) and the [code of conduct](CODE_OF_CONDUCT.md) |
 
-## Licence and privacy
+The app's source code is private. This repository holds the downloads, the guides and the website: `site/` is its source and `docs/` is what visitors see. `releases/` keeps the checksums and notes of each published version.
 
-Ropework is not open source. You may use the beta for free under the [beta terms](legal/TERMS.md). All rights stay with P4inz Interactive Labs. Parts made by others keep their own licences, listed in the [third-party notices](legal/THIRD-PARTY-NOTICES.md).
+## Licence
 
-Your files and server details go only to the Perforce server you choose. The [privacy notice](legal/PRIVACY.md) has the details.
+Copyright (c) 2026 P4inz Interactive Labs. All rights reserved. Ropework is not open source; the beta is free to use under the [beta terms](TERMS.md).
 
 Ropework is an independent product and is not affiliated with Perforce Software. Perforce and Helix Core are trademarks of Perforce Software.
 

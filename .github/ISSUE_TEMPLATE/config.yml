@@ -1,5 +1,11 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Read the guide
+    url: https://p4inz-code.github.io/ropework/guide/
+    about: Connecting, getting files, submitting, and what the words mean.
+  - name: Known issues
+    url: https://p4inz-code.github.io/ropework/known-issues/
+    about: Yours may be listed already, with a way around it.
   - name: Security problem
     url: https://github.com/p4inz-code/ropework/security/advisories/new
     about: Report a vulnerability privately.

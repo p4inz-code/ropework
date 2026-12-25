@@ -11,7 +11,7 @@ node check.mjs     # checks dist/ and the public texts: links, headings, no outs
 - `data/status.json` is the only place that says what is built, what is being tested and what comes later. The home page, Features, Known issues and Roadmap read it.
 - `data/releases.json` has the notes of each published version, and `data/downloads.json` its files with their checksums.
 - `data/known-issues.json` is kept by hand.
-- The Guide is `../guides/GUIDE.md` and the Beta terms are `../legal/TERMS.md`, so each text exists once.
+- The Guide is `../guides/GUIDE.md` and the Beta terms are `../TERMS.md`, so each text exists once.
 - `src/tokens.css` is the colour, spacing and type file the app uses, so the site and the app look alike. `src/site.css` sets the page layout.
 - `site.json` holds the name, tagline, footer and legal lines. A rename is one edit here (and the logos in `src/brand`).
 
