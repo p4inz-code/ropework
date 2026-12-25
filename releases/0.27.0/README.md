@@ -1,4 +1,4 @@
-The first public beta of Ropework, a desktop client for Perforce Helix Core. It works next to P4V, with the server and workspaces you already have.
+The first public beta of Ropework, a version control client for studios. It connects to the Perforce server and the workspaces you already have, and P4V keeps working next to it.
 
 You need Windows 11, the address of a Perforce server, and the free `p4` command-line client from Perforce.
 

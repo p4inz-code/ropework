@@ -1,6 +1,6 @@
 # Ropework
 
-> Ropework is a desktop client for Perforce Helix Core, made for studios. Artists get a simple layout, experts get a full one, in the same window. It is free during the beta and runs on Windows 11. Ubuntu 24.04 is planned. The source code is private; downloads, guides and release notes are public.
+> Ropework is an independent version control client for studios. It connects to Perforce P4 servers (formerly Helix Core). Artists get a simple layout, experts get a full one, in the same window. It is free during the beta and runs on Windows 11. Ubuntu 24.04 is planned. The source code is private; downloads, guides and release notes are public.
 
 ## Use it
 - [Download the beta](https://p4inz-code.github.io/ropework/download/): installer and portable zip with SHA-256 checksums

@@ -6,7 +6,7 @@ It covers version 0.27.0, which you can download, and beta 1.0.0, which is being
 
 ## What Ropework is
 
-Ropework is a desktop app for working with a Perforce Helix Core server, the kind many game and VFX studios keep their files on. It does the things P4V does: get the newest files, check files out, submit your work, look at history, resolve clashes. It tries to do them in plain words, and to tell you why something is blocked instead of just greying it out.
+Ropework is a version control app for studios. It connects to a Perforce P4 server (called Helix Core until 2025), the kind many game and VFX studios keep their files on. With it you get the newest files, check files out, submit your work, look at history and resolve clashes. It uses plain words, and it tells you why something is blocked instead of just greying it out.
 
 It has two layouts in one window. Artist is the simple one: folders on the left, big thumbnails, and two main buttons. Full adds your open work, history, streams, workspaces and the command log, for people who want every detail. You can switch at any time.
 

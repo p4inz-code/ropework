@@ -125,7 +125,7 @@ function shell({ path, title, description, body, hero, ld }) {
 <meta property="og:title" content="${esc(full)}">
 <meta property="og:description" content="${esc(description ?? site.tagline)}">
 <meta property="og:image" content="${site.origin}/brand/social-preview.png">
-<meta property="og:image:alt" content="Ropework, a calm desktop client for Perforce Helix Core, with a picture of the app">
+<meta property="og:image:alt" content="Ropework, a calm version control client for studios, with a picture of the app">
 <meta name="twitter:card" content="summary_large_image">
 <title>${esc(full)}</title>
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
@@ -178,16 +178,16 @@ const VIEW = [
   ["22-revision-graph", "Revision graph", "The revision graph, with branches and merges drawn as shapes."],
   ["23-3d-view", "3D view", "The read-only 3D view: a rope made fast on a cleat, with its statistics on the right."],
 ];
-const HOME_LD = {"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://p4inz-code.github.io/ropework/#app", "name": "Ropework", "description": "A desktop client for Perforce Helix Core for studios. Artists first, experts in the same window. Free beta for Windows 11.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 11", "url": "https://p4inz-code.github.io/ropework/", "downloadUrl": "https://github.com/p4inz-code/ropework/releases", "softwareHelp": {"@type": "WebPage", "url": "https://p4inz-code.github.io/ropework/support/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "The beta is free."}, "publisher": {"@id": "https://p4inz-code.github.io/ropework/#org"}}, {"@type": "Organization", "@id": "https://p4inz-code.github.io/ropework/#org", "name": "P4inz Interactive Labs", "url": "https://github.com/p4inz-code", "founder": {"@type": "Person", "name": "Atharva Patil", "url": "https://github.com/p4inz-code"}, "sameAs": ["https://github.com/p4inz-code", "https://p4inz-code.github.io/kanvaz/", "https://p4inz-code.github.io/outlinedesk/", "https://p4inz-code.github.io/nexus-desktop/"]}]};
+const HOME_LD = {"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://p4inz-code.github.io/ropework/#app", "name": "Ropework", "description": "A version control client for studios. Artists first, experts in the same window. Connects to Perforce P4 servers (Helix Core). Free beta for Windows 11.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Windows 11", "url": "https://p4inz-code.github.io/ropework/", "downloadUrl": "https://github.com/p4inz-code/ropework/releases", "softwareHelp": {"@type": "WebPage", "url": "https://p4inz-code.github.io/ropework/support/"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "The beta is free."}, "publisher": {"@id": "https://p4inz-code.github.io/ropework/#org"}}, {"@type": "Organization", "@id": "https://p4inz-code.github.io/ropework/#org", "name": "P4inz Interactive Labs", "url": "https://github.com/p4inz-code", "founder": {"@type": "Person", "name": "Atharva Patil", "url": "https://github.com/p4inz-code"}, "sameAs": ["https://github.com/p4inz-code", "https://p4inz-code.github.io/kanvaz/", "https://p4inz-code.github.io/outlinedesk/", "https://p4inz-code.github.io/nexus-desktop/"]}]};
 page("/", {
   ld: HOME_LD,
   title: "Home",
-  description: site.tagline,
+  description: `${site.tagline}. Connects to Perforce P4 servers (Helix Core). Free beta for Windows 11.`,
   hero: `<section class="hero"><div class="wrap">
 <div class="hero-say"><h1>Version control that stays calm when the files are huge</h1>
-<div class="hero-side"><p class="lead">Ropework is a desktop client for Perforce Helix Core, made for Unreal artists and tech artists. It shows what will happen before it happens, keeps a copy of your files so you can undo, and talks only to the server you choose.</p>
+<div class="hero-side"><p class="lead">Ropework is a version control client made for Unreal artists and tech artists. It shows what will happen before it happens, keeps a copy of your files so you can undo, and talks only to the server you choose.</p>
 <div class="cta-row"><a class="btn primary" href="/download/">Download the free beta</a><a class="btn" href="/features/">See what it does</a></div>
-<p class="facts">Windows 11 now, Ubuntu 24.04 next. Works with your existing server.</p></div></div>
+<p class="facts">Windows 11 now, Ubuntu 24.04 next. Connects to your Perforce P4 server (Helix Core).</p></div></div>
 <div class="viewer" data-viewer>
 <div class="viewer-tabs" role="tablist" aria-label="Screens of Ropework" hidden>${VIEW.map(([id, name], n) => `<button type="button" role="tab" id="vt-${id}" aria-controls="vp-${id}" aria-selected="${n === 0}"${n ? ' tabindex="-1"' : ""}>${esc(name)}</button>`).join("")}</div>
 <div class="viewer-stage">${VIEW.map(([id, name, alt], n) => `<div class="viewer-panel${n === 0 ? " on" : ""}" role="tabpanel" id="vp-${id}" aria-label="${esc(name)}">${shot(id, alt)}</div>`).join("")}</div>
@@ -598,7 +598,7 @@ writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${O
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexed.map((p) => `<url><loc>${ORIGIN}${p.path}</loc></url>`).join("\n")}\n</urlset>\n`);
 writeFileSync(join(dist, "llms.txt"), `# Ropework
 
-> Ropework is a desktop client for Perforce Helix Core, made for studios. Artists get a simple layout, experts get a full one, in the same window. It is free during the beta and runs on Windows 11. Ubuntu 24.04 is planned. The source code is private; downloads, guides and release notes are public.
+> Ropework is an independent version control client for studios. It connects to Perforce P4 servers (formerly Helix Core). Artists get a simple layout, experts get a full one, in the same window. It is free during the beta and runs on Windows 11. Ubuntu 24.04 is planned. The source code is private; downloads, guides and release notes are public.
 
 ## Use it
 - [Download the beta](${ORIGIN}/download/): installer and portable zip with SHA-256 checksums

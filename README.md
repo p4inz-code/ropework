@@ -1,5 +1,5 @@
 <h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/logo-dark.svg"><img src="assets/readme/logo-light.svg" alt="Ropework" height="66"></picture></h1>
-<p align="center"><b>A calm desktop client for Perforce Helix Core.</b><br>For studios: artists first, experts in the same window.</p>
+<p align="center"><b>A calm version control client for studios.</b><br>Artists first, experts in the same window. Connects to your Perforce P4 server (Helix Core).</p>
 <p align="center">
   <a href="https://github.com/p4inz-code/ropework/releases"><img src="assets/readme/download.svg" alt="Download the free beta" height="48"></a>
   <a href="guides/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/guide-dark.svg"><img src="assets/readme/guide-light.svg" alt="Read the guide" height="48"></picture></a>
@@ -13,7 +13,7 @@ The pictures show beta 1.0.0, which is being tested now, with the files of a mad
 
 ## What it does
 
-Ropework works with the Perforce server and the workspaces your studio already has, so you can use it next to P4V.
+Ropework is an independent app with its own design. It connects to the Perforce server and the workspaces your studio already has. Nothing on the server has to change, and P4V keeps working next to it.
 
 It shows what will change before it changes. Get latest, revert and unshelve list the files first. A file says in words who has it and what state it is in, and a blocked button says why.
 
